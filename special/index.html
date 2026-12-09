@@ -521,7 +521,7 @@ html,body{overflow:hidden}
     <div class="fi"><h4>강별 자료</h4><ul><li>학생용</li><li>학생용 + 정답 및 해설</li><li>교사용</li></ul></div>
     <div class="fi"><h4>교재 패키지</h4><ul><li>전 강 자료 + Appendix</li><li>[전강통합] 한 권 PDF</li><li>OMR · 진도표</li></ul></div>
     <div class="fi"><h4>교사용 한글(HWP)</h4><ul><li>hwpx(한글 2014 이상) · hwp(위 파일이 안 열릴 때)</li><li>글꼴 24종 · 진도표 · 추가 자료(Appendix)</li></ul></div>
-    <div class="fi"><h4>교재 이용 가이드</h4><ul><li>교재마다 강 구성 · 실제 페이지 · 추가 자료를 정리했습니다</li><li>교재 카드의 「교재 이용 가이드 미리보기」에서 바로 볼 수 있습니다</li></ul></div>
+    <div class="fi"><h4>교재 이용 가이드</h4><ul><li>교재마다 강 구성 · 실제 페이지 · 추가 자료를 정리했습니다</li><li>교재 카드의 「교재 이용 가이드」 버튼과 이 페이지 맨 아래에서 바로 볼 수 있습니다</li></ul></div>
   </div>
   <div class="old"><span>예전 시크릿 어법 12강 · 시크릿 VOCA 8종을 찾으세요?</span><a href="https://www.daechisecret.com/579" target="_top">리뉴얼 전 자료 보기 →</a></div>
 </div>
@@ -765,6 +765,30 @@ function hwpLinks(){
 .looknote em.s{color:#2F5C9E}
 .gmodal .hd .sl{font-weight:700;color:var(--sub);font-size:13px;margin-left:4px}
 .gmodal .sc2.smp img{margin:0 auto 12px;box-shadow:0 2px 10px rgba(0,0,0,.08);background:#fff}
+.card.v2 .strip{grid-column:1/-1;border-top:1px solid #F2F4F6;padding-top:10px;min-width:0}
+.card.v2 .strip .sh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.card.v2 .strip .sh b{font:900 13.5px var(--f)}
+.card.v2 .strip .sh span{font-size:12px;color:var(--sub)}
+.card.v2 .strip .sw{position:relative}
+.card.v2 .strip .tr{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/5);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.card.v2 .strip .tr::-webkit-scrollbar{display:none}
+.card.v2 .strip .th{border:1px solid #E5E8EB!important;background:#fff!important;padding:0!important;border-radius:4px;cursor:zoom-in;scroll-snap-align:start;overflow:hidden;aspect-ratio:210/297}
+.card.v2 .strip .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card.v2 .strip .th:hover{border-color:var(--brand)!important}
+.strip .ar,.gmodal .ar{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%!important;border:1px solid #E5E8EB!important;background:rgba(255,255,255,.95)!important;box-shadow:0 2px 8px rgba(0,0,0,.12);font:900 20px/1 var(--f);color:#4E5968!important;cursor:pointer;padding:0!important;z-index:2;display:flex;align-items:center;justify-content:center}
+.strip .ar.l{left:-8px} .strip .ar.r{right:-8px}
+.gmodal .sc2.one{position:relative;padding:14px 46px}
+.gmodal .sc2.one img{box-shadow:0 2px 10px rgba(0,0,0,.08);background:#fff}
+.gmodal .ar{width:38px;height:38px;font-size:24px}
+.gmodal .ar.l{left:4px} .gmodal .ar.r{right:4px}
+.gmodal .ar:disabled{opacity:.3;cursor:default}
+.dsec{margin-top:36px}
+.dlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.dlist .dg{margin:0;background:#fff;border-radius:14px;padding:12px;min-width:0}
+.dlist .dg figcaption{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.dlist .dg figcaption .chip{color:#fff;font:800 12px var(--f);padding:3px 8px;border-radius:6px}
+.dlist .dg figcaption b{font:900 16px var(--f)}
+.dlist .dg img{width:100%;display:block;border-radius:6px}
 #hwp,#hwpSec,.hwpnote{display:none!important}
 @media (max-width:640px){
   .hero{padding:18px 16px!important;grid-template-columns:1fr!important;gap:10px!important}
@@ -781,7 +805,8 @@ function hwpLinks(){
   .howbuy .hb{grid-template-columns:auto 1fr;align-items:center;padding:10px 12px;gap:2px 12px}
   .howbuy .hb p{display:none}
   .cards{grid-template-columns:1fr!important;gap:10px!important}
-  .card.v2{grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px!important;grid-template-areas:"cv hd" "look look" "buy buy" "row row"}
+  .card.v2{grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px!important;grid-template-areas:"cv hd" "look look" "buy buy" "row row" "strip strip"}
+  .card.v2 .strip{grid-area:strip} .card.v2 .strip .tr{grid-auto-columns:calc((100% - 24px)/4)} .dlist{grid-template-columns:1fr}
   .card.v2 .bd{display:contents}
   .card.v2 .cv{grid-area:cv} .card.v2 .look{grid-area:look;margin:0;gap:6px} .card.v2 .look .lk{padding:11px 6px!important} .card.v2 .look .lk b{font-size:14.5px} .card.v2 .look .lk small{display:none} .card.v2 .hd2{grid-area:hd;align-self:center} .card.v2 .buy{grid-area:buy} .card.v2 .row2{grid-area:row}
   .card.v2 .cv .flt{display:none}
@@ -795,7 +820,7 @@ function hwpLinks(){
 </style>
 <script>
 document.body.classList.add('v-a');
-var lookRow = function(){ return ''; };
+var lookRow = function(){ return ''; }, stripRow = function(){ return ''; };
 document.addEventListener('DOMContentLoaded', function(){
   const HW = name => HWP[name];
   const listOfH = x => x.list || x.price*2;
@@ -821,6 +846,26 @@ document.addEventListener('DOMContentLoaded', function(){
     let im = ''; for (let k=1;k<=s.n;k++) im += `<img loading="lazy" src="${s.dir}/${String(k).padStart(2,'0')}.jpg?v=1209" alt="${esc(b.name)} 샘플 ${k}쪽">`;
     m.innerHTML = `<div class="box" role="dialog" aria-label="샘플 페이지"><div class="hd"><b>${esc(b.name)} · 샘플 페이지 <span class="sl">${esc(s.lesson)}</span></b><button type="button" data-close="1">닫기</button></div><div class="sc2 smp">${im}</div><div class="ft">스크롤하면 샘플 ${s.n}쪽을 모두 볼 수 있어요. 전 강 구성은 「교재 이용 가이드」에 있어요.</div></div>`;
     m.style.top = Math.max(0, (t.getBoundingClientRect().top + scrollY) - 120) + 'px'; document.body.appendChild(m); fit(); }, true);
+  stripRow = function(b){ const i = books.indexOf(b), s = SMP[b.name]; if (!s) return '';
+    let th = ''; for (let k=1;k<=s.n;k++) th += `<button type="button" class="th" data-zoom="${i}" data-k="${k}"><img loading="lazy" src="${s.dir}/t${String(k).padStart(2,'0')}.jpg?v=1209" alt="${esc(b.name)} 미리보기 ${k}쪽"></button>`;
+    return `<div class="strip"><div class="sh"><b>미리보기</b><span>${esc(s.lesson)} · 누르면 크게 보여요</span></div><div class="sw"><button type="button" class="ar l" data-slide="-1" aria-label="이전">‹</button><div class="tr">${th}</div><button type="button" class="ar r" data-slide="1" aria-label="다음">›</button></div></div>`; };
+  function zoom(i, k, top){ const b = books[i], s = SMP[b.name]; document.querySelectorAll('.gmodal').forEach(x=>x.remove());
+    const m = document.createElement('div'); m.className = 'gmodal zm'; m.dataset.i = i; m.dataset.k = k;
+    m.innerHTML = `<div class="box" role="dialog" aria-label="미리보기"><div class="hd"><b>${esc(b.name)} · 미리보기 <span class="sl">${k} / ${s.n}</span></b><button type="button" data-close="1">닫기</button></div><div class="sc2 one"><img src="${s.dir}/${String(k).padStart(2,'0')}.jpg?v=1209" alt="${esc(b.name)} 미리보기 ${k}쪽"><button type="button" class="ar l" data-zk="-1" aria-label="이전 쪽"${k<=1?' disabled':''}>‹</button><button type="button" class="ar r" data-zk="1" aria-label="다음 쪽"${k>=s.n?' disabled':''}>›</button></div></div>`;
+    m.style.top = top + 'px'; document.body.appendChild(m); fit(); }
+  document.addEventListener('click', function(e){
+    const z = e.target.closest('button[data-zoom]');
+    if (z) { e.stopPropagation(); zoom(+z.dataset.zoom, +z.dataset.k, Math.max(0, (z.getBoundingClientRect().top + scrollY) - 300)); return; }
+    const zk = e.target.closest('button[data-zk]');
+    if (zk) { e.stopPropagation(); const m = zk.closest('.gmodal'); zoom(+m.dataset.i, +m.dataset.k + (+zk.dataset.zk), parseFloat(m.style.top)||0); return; }
+    const sl = e.target.closest('button[data-slide]');
+    if (sl) { e.stopPropagation(); const tr = sl.parentElement.querySelector('.tr'); tr.scrollBy({left: (+sl.dataset.slide) * tr.clientWidth * 0.8, behavior:'smooth'}); return; }
+  }, true);
+  // 맨 아래 = 학년 교재 상세 페이지(이용 가이드) 쭉
+  document.querySelector('.old').insertAdjacentHTML('afterend', '<div class="sec dsec"><span class="s">Details</span><h2 id="ttlDet"></h2><p>교재마다 강 구성 · 실제 페이지 · 추가 자료를 한 장으로 정리했어요. 위에서 학년을 바꾸면 그 학년 교재로 바뀌어요.</p></div><div class="dlist" id="dlist"></div>');
+  function renderDet(){ const list = books.filter(b=>b.grade===st.grade && b.guide && !b.soon);
+    document.getElementById('ttlDet').textContent = `${st.grade} 교재 상세 페이지`;
+    document.getElementById('dlist').innerHTML = list.map(b=>`<figure class="dg"><figcaption><span class="chip" style="background:${AC[b.area]}">${b.area}</span><b>${esc(b.name)}</b></figcaption><img loading="lazy" src="${b.guide}" alt="${esc(b.name)} 상세 페이지"></figure>`).join(''); }
   // 2) 교재 카드 = 표지 + 구매표
   card = function(b){
     const c = AC[b.area], id = 'bk'+books.indexOf(b), sub = b.kind && b.kind!=='교과서별' ? b.kind : '', h = HW(b.name);
@@ -834,7 +879,7 @@ document.addEventListener('DOMContentLoaded', function(){
           <tr><th>${unitW(b)}별</th><td class="u">${unitOf(b)}마다 <b>2,900원</b></td><td class="u h">${h?`${unitOf(b)}마다 <b>4,300원</b>`:'-'}</td></tr>
         </tbody></table>
         <div class="row2"><a class="bp" href="${SHOP(b.pk.id)}" target="_top">PDF 패키지 구매하기</a>${h?`<a class="bp h" href="${SHOP(h.id)}" target="_top">한글 패키지 구매하기</a>`:''}<button type="button" class="lb" aria-expanded="${st.open===id}" data-open="${id}">${unitW(b)}별 골라 사기 ${st.open===id?'▴':'▾'}</button></div>
-      </div></article>`;
+      </div>${stripRow(b)}</article>`;
   };
   // 3) 강별 = 한 줄에 PDF · 한글 버튼
   lessonsPanel = function(b){
@@ -848,7 +893,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if (btns) btns.remove(); if (bb) bb.outerHTML = `<div class="two"><div class="pc"><span>PDF 올인원</span><b>${won(a.price)}원</b><s>${won(a.list||0)}원</s><a class="bp" href="${SHOP(a.id)}" target="_top">PDF 올인원 구매하기</a></div>${ha?`<div class="pc h"><span>교사용 한글 올인원</span><b>${won(ha.price)}원</b><s>${won(ha.list)}원</s><a class="bp h" href="${SHOP(ha.id)}" target="_top">한글 올인원 구매하기</a></div>`:''}</div>`;
     const ot = el.querySelector('.others'); if (ot && !ot.querySelector('.oq')) ot.insertAdjacentHTML('afterbegin', '<span class="oq">다른 학년도 보려면?</span>'); };
   hwpLinks = function(){}; renderHwp = function(){};
-  const _all2 = all; all = function(){ _all2(); renderHow(); };
+  const _all2 = all; all = function(){ _all2(); renderHow(); renderDet(); };
   all();
 });
 </script>
