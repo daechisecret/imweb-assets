@@ -749,6 +749,22 @@ function hwpLinks(){
 .allin.v2 .two .pc a.bp.h{background:#2F5C9E}
 .allin .others{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .allin .others .oq{font-size:13px;font-weight:800;color:var(--sub);margin-right:4px}
+.card.v2 .look{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
+.card.v2 .look .lk{display:grid;justify-items:center;gap:3px;text-align:center;border-radius:10px!important;padding:12px 6px!important;cursor:pointer;font-family:var(--f)}
+.card.v2 .look .lk b{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:900 15px var(--f);letter-spacing:-.4px}
+.card.v2 .look .lk b::before{content:'';flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.card.v2 .look .lk small{font:700 12px var(--f);opacity:.8}
+.card.v2 .look .lk.g{border:1.5px solid #F3B7CB!important;background:#FFF0F5!important;color:var(--brand-ink)!important;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 4.5h6a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4zM20 4.5h-6a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z'/%3E%3C/svg%3E")}
+.card.v2 .look .lk.s{border:1.5px solid #BFD0EA!important;background:#F1F6FD!important;color:#2F5C9E!important;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='4' y='3' width='13' height='17' rx='1.5'/%3E%3Cpath d='M8 8h5M8 11.5h5M8 15h3'/%3E%3Ccircle cx='17' cy='17' r='3.2'/%3E%3Cpath d='M19.4 19.4 21.5 21.5'/%3E%3C/svg%3E")}
+.card.v2 .look .lk:hover{filter:brightness(.97)}
+.card.v2 .look .lk:only-child{grid-column:1/-1}
+.looknote{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0 4px;padding:12px 16px;border-radius:12px;background:#fff;border:1.5px dashed #F3B7CB;font-size:14px}
+.looknote b{font-weight:900;color:var(--brand-ink)}
+.looknote span{color:#4E5968}
+.looknote em{font-style:normal;font-weight:800;color:var(--brand-ink);background:linear-gradient(transparent 55%,#FFF2A8 55%)}
+.looknote em.s{color:#2F5C9E}
+.gmodal .hd .sl{font-weight:700;color:var(--sub);font-size:13px;margin-left:4px}
+.gmodal .sc2.smp img{margin:0 auto 12px;box-shadow:0 2px 10px rgba(0,0,0,.08);background:#fff}
 #hwp,#hwpSec,.hwpnote{display:none!important}
 @media (max-width:640px){
   .hero{padding:18px 16px!important;grid-template-columns:1fr!important;gap:10px!important}
@@ -765,9 +781,9 @@ function hwpLinks(){
   .howbuy .hb{grid-template-columns:auto 1fr;align-items:center;padding:10px 12px;gap:2px 12px}
   .howbuy .hb p{display:none}
   .cards{grid-template-columns:1fr!important;gap:10px!important}
-  .card.v2{grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px!important;grid-template-areas:"cv hd" "buy buy" "row row"}
+  .card.v2{grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px!important;grid-template-areas:"cv hd" "look look" "buy buy" "row row"}
   .card.v2 .bd{display:contents}
-  .card.v2 .cv{grid-area:cv} .card.v2 .hd2{grid-area:hd;align-self:center} .card.v2 .buy{grid-area:buy} .card.v2 .row2{grid-area:row}
+  .card.v2 .cv{grid-area:cv} .card.v2 .look{grid-area:look;margin:0;gap:6px} .card.v2 .look .lk{padding:11px 6px!important} .card.v2 .look .lk b{font-size:14.5px} .card.v2 .look .lk small{display:none} .card.v2 .hd2{grid-area:hd;align-self:center} .card.v2 .buy{grid-area:buy} .card.v2 .row2{grid-area:row}
   .card.v2 .cv .flt{display:none}
   .card.v2 h3{font-size:15.5px}
   .lessons.v2 .lgrid{grid-template-columns:1fr}
@@ -779,12 +795,13 @@ function hwpLinks(){
 </style>
 <script>
 document.body.classList.add('v-a');
+var lookRow = function(){ return ''; };
 document.addEventListener('DOMContentLoaded', function(){
   const HW = name => HWP[name];
   const listOfH = x => x.list || x.price*2;
   // 1) 구매 방법 한눈에
   const sec = document.getElementById('ttlBooks').closest('.sec');
-  sec.insertAdjacentHTML('beforebegin', '<div class="howbuy" id="howbuy"></div>');
+  sec.insertAdjacentHTML('beforebegin', '<div class="howbuy" id="howbuy"></div><div class="looknote"><b>사기 전에 실제 페이지를 먼저 보세요</b><span>교재마다 <em>교재 이용 가이드</em>와 <em class="s">샘플 페이지 보기</em> 버튼이 있어요.</span></div>');
   function renderHow(){
     const g = st.grade, a = D.allin[g], ha = HWPALL[g];
     const bs = books.filter(b=>b.grade===g&&!b.soon&&b.pk);
@@ -794,13 +811,24 @@ document.addEventListener('DOMContentLoaded', function(){
       `<div class="hb"><div class="k">교재 패키지 <em>50%</em></div><p>교재 한 권 전 강 + 진도표</p><div class="pp"><span>PDF</span><b>${won(minP)}원~</b><span>한글</span><b class="h">${isFinite(minH)?won(minH)+'원~':'-'}</b></div></div>`+
       `<div class="hb"><div class="k">강별 <em class="lt">필요한 강만</em></div><p>한 강씩 골라서</p><div class="pp"><span>PDF</span><b>강마다 2,900원</b><span>한글</span><b class="h">강마다 4,300원</b></div></div>`;
   }
+  // 교재마다 이용 가이드 · 샘플 페이지 버튼
+  const SMP = {"시크릿독해 유형편 중3": {"dir": "samples/b00", "n": 10, "lesson": "01강 주제·요지"}, "시크릿구문 중3": {"dir": "samples/b01", "n": 9, "lesson": "01강 명사 뒤 분사 덩어리"}, "어법 총정리 중3": {"dir": "samples/b02", "n": 9, "lesson": "01강 완료 시제 넓히기"}, "시크릿보카 중3 테마": {"dir": "samples/b03", "n": 10, "lesson": "01강 나와 마음"}, "시크릿독해 유형편 중2": {"dir": "samples/b04", "n": 10, "lesson": "01강 주제·요지"}, "시크릿구문 중2": {"dir": "samples/b05", "n": 9, "lesson": "01강 긴 주어와 가주어 it"}, "어법 총정리 중2": {"dir": "samples/b06", "n": 9, "lesson": "01강 현재완료"}, "시크릿보카 중2 테마": {"dir": "samples/b07", "n": 10, "lesson": "01강 나와 마음"}, "시크릿독해 유형편 중1": {"dir": "samples/b08", "n": 10, "lesson": "01강 글의 소재 찾기"}, "어법 총정리 중1": {"dir": "samples/b09", "n": 9, "lesson": "01강 be동사와 일반동사"}, "시크릿보카 중1 테마": {"dir": "samples/b10", "n": 10, "lesson": "01강 나와 마음"}, "시크릿구문 중1": {"dir": "samples/b11", "n": 10, "lesson": "01강 주어와 동사 찾기"}, "시크릿독해 유형편 예비고1": {"dir": "samples/b12", "n": 10, "lesson": "01강 글의 구조"}, "시크릿구문 예비고1": {"dir": "samples/b13", "n": 9, "lesson": "01강 문장의 뼈대와 끊어 읽기"}, "시크릿어법 예비고1": {"dir": "samples/b14", "n": 9, "lesson": "01강 정동사 vs 준동사"}, "시크릿보카 예비고1": {"dir": "samples/b15", "n": 10, "lesson": "01강 심리·감정"}, "시크릿독해 상위오답률편 고3": {"dir": "samples/b16", "n": 10, "lesson": "01강 빈칸 ① 낱말·짧은 구"}, "시크릿독해 테마편 고3": {"dir": "samples/b17", "n": 10, "lesson": "01강 심리·감정"}, "시크릿독해 유형편 고3": {"dir": "samples/b18", "n": 10, "lesson": "01강 목적·심경·주장·요지"}, "시크릿구문 고3": {"dir": "samples/b19", "n": 9, "lesson": "01강 뼈대만 남기기"}, "시크릿어법 고3": {"dir": "samples/b20", "n": 10, "lesson": "01강 문장의 형식"}, "시크릿보카 고3": {"dir": "samples/b21", "n": 10, "lesson": "01강 심리·감정"}, "시크릿독해 상위오답률편 고2": {"dir": "samples/b22", "n": 10, "lesson": "01강 빈칸 ① 낱말·짧은 구"}, "시크릿독해 테마편 고2": {"dir": "samples/b23", "n": 10, "lesson": "01강 심리·감정"}, "시크릿독해 유형편 고2": {"dir": "samples/b24", "n": 10, "lesson": "01강 목적·심경·주장·요지"}, "시크릿구문 고2": {"dir": "samples/b25", "n": 9, "lesson": "01강 첫머리 덩어리, 주어인가 수식어인가"}, "시크릿어법 고2": {"dir": "samples/b26", "n": 10, "lesson": "01강 문장의 형식"}, "시크릿보카 고2": {"dir": "samples/b27", "n": 10, "lesson": "01강 심리·감정"}, "시크릿독해 상위오답률편 고1": {"dir": "samples/b28", "n": 10, "lesson": "01강 빈칸 ① 낱말·짧은 구"}, "시크릿독해 테마편 고1": {"dir": "samples/b29", "n": 10, "lesson": "01강 심리·감정"}, "시크릿독해 유형편 고1": {"dir": "samples/b30", "n": 10, "lesson": "01강 목적·심경·주장·요지"}, "시크릿구문 고1": {"dir": "samples/b31", "n": 9, "lesson": "01강 주어 찾기"}, "시크릿어법 고1": {"dir": "samples/b32", "n": 10, "lesson": "01강 문장의 형식"}, "시크릿보카 고1": {"dir": "samples/b33", "n": 10, "lesson": "01강 심리·감정"}, "시크릿독해 실전 고1": {"dir": "samples/b34", "n": 5, "lesson": "실전 모의고사 1회"}, "시크릿독해 실전 고2": {"dir": "samples/b35", "n": 5, "lesson": "실전 모의고사 1회"}, "시크릿독해 실전 고3": {"dir": "samples/b36", "n": 5, "lesson": "실전 모의고사 1회"}};
+  lookRow = function(b){ const i = books.indexOf(b), s = SMP[b.name];
+    return `<div class="look">${b.guide?`<button type="button" class="lk g" data-guide="${i}"><b>교재 이용 가이드</b><small>전 강 구성 · 추가 자료</small></button>`:''}${s?`<button type="button" class="lk s" data-smp="${i}"><b>샘플 페이지 보기</b><small>${s.lesson.startsWith('실전')?'1회':'01강'} 실제 페이지 ${s.n}쪽</small></button>`:''}</div>`; };
+  document.addEventListener('click', function(e){ const t = e.target.closest('button[data-smp]'); if (!t) return; e.stopPropagation();
+    const b = books[+t.dataset.smp], s = SMP[b.name]; document.querySelectorAll('.gmodal').forEach(x=>x.remove());
+    const m = document.createElement('div'); m.className = 'gmodal';
+    let im = ''; for (let k=1;k<=s.n;k++) im += `<img loading="lazy" src="${s.dir}/${String(k).padStart(2,'0')}.jpg?v=1209" alt="${esc(b.name)} 샘플 ${k}쪽">`;
+    m.innerHTML = `<div class="box" role="dialog" aria-label="샘플 페이지"><div class="hd"><b>${esc(b.name)} · 샘플 페이지 <span class="sl">${esc(s.lesson)}</span></b><button type="button" data-close="1">닫기</button></div><div class="sc2 smp">${im}</div><div class="ft">스크롤하면 샘플 ${s.n}쪽을 모두 볼 수 있어요. 전 강 구성은 「교재 이용 가이드」에 있어요.</div></div>`;
+    m.style.top = Math.max(0, (t.getBoundingClientRect().top + scrollY) - 120) + 'px'; document.body.appendChild(m); fit(); }, true);
   // 2) 교재 카드 = 표지 + 구매표
   card = function(b){
     const c = AC[b.area], id = 'bk'+books.indexOf(b), sub = b.kind && b.kind!=='교과서별' ? b.kind : '', h = HW(b.name);
     if (b.soon) return `<article class="card v2 soon" id="${id}" style="--c:${c}"><div class="cv">${b.img?`<img src="${b.img}" alt="">`:''}</div><div class="bd"><div class="hd2"><span class="chip">${b.area}${sub?' · '+sub:''}</span><h3>${esc(b.name)}</h3><div class="meta">곧 열려요</div></div></div></article>`;
     return `<article class="card v2" id="${id}" style="--c:${c}">
       <div class="cv"><img src="${b.img}" alt="${esc(b.name)} 표지"><span class="flt"><b>50%</b><small>패키지 할인</small></span></div>
-      <div class="bd"><div class="hd2"><span class="chip">${b.area}${sub?' · '+sub:''}</span><div class="nm"><h3>${esc(b.name)}</h3>${b.guide?`<button type="button" class="gd" data-guide="${books.indexOf(b)}">이용 가이드</button>`:''}</div><div class="meta">${nOf(b)}${unitOf(b)} · 진도표 포함</div></div>
+      <div class="bd"><div class="hd2"><span class="chip">${b.area}${sub?' · '+sub:''}</span><div class="nm"><h3>${esc(b.name)}</h3></div><div class="meta">${nOf(b)}${unitOf(b)} · 진도표 포함</div></div>
+        ${lookRow(b)}
         <table class="buy"><thead><tr><th></th><th>PDF</th><th class="h">교사용 한글</th></tr></thead><tbody>
           <tr><th>전범위 패키지<small>50% 할인</small></th><td><a class="pb" href="${SHOP(b.pk.id)}" target="_top">${won(b.pk.price)}원<s>${won(listOf(b))}원</s></a></td><td class="h">${h?`<a class="pb" href="${SHOP(h.id)}" target="_top">${won(h.price)}원<s>${won(listOfH(h))}원</s></a>`:'-'}</td></tr>
           <tr><th>${unitW(b)}별</th><td class="u">${unitOf(b)}마다 <b>2,900원</b></td><td class="u h">${h?`${unitOf(b)}마다 <b>4,300원</b>`:'-'}</td></tr>
