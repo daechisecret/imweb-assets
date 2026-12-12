@@ -447,7 +447,7 @@ if (!got) return;
 var host = got.host;
 if (host.dataset.slPills === '1') return;
 host.dataset.slPills = '1';
-host.classList.add('sl-grid', 'sl-lay-c');   /* 사장님이 고르신 목록형 */
+host.classList.add('sl-grid', 'sl-lay-c');
 loadAllPages(host, got.items, function (all) { if (!lessonTable(host, all)) build2(host, all); });
 }
 var PUB_NAME = {};
@@ -823,4 +823,37 @@ window.addEventListener('load', build);
 setTimeout(build, 400);
 setTimeout(build, 1500);
 setTimeout(build, 3000);
+})();
+/* 모의고사 연도 · 학년 페이지 — 「모의고사 자료 전체 모아보기」(mock-hub.js)를 그 연도 · 학년만 골라 둔 채 그립니다.
+   아임웹 상품 진열은 지우지 않고 화면에서만 가립니다. 못 불러오면 예전 진열이 그대로 보입니다. 주소 끝에 ?old=1 이면 예전 진열. */
+(function () {
+  var MAP = {'/mockexam1-2026-pdf':['2026','1'], '/mockexam2-2026-pdf':['2026','2'], '/mockexam3-2026-pdf':['2026','3'],
+    '/mockexam1-2025':['2025','1'], '/mockexam2-2025':['2025','2'], '/mockexam3-2025':['2025','3']};
+  var o = MAP[location.pathname.replace(/\/$/, '')];
+  if (!o || /[?&](old=1|idx=)/.test(location.search)) return;
+  var H = document.documentElement;
+  H.classList.add('mh-wait');
+  var st = document.createElement('style');
+  st.textContent = 'html.mh-wait .shop-content{visibility:hidden}';
+  document.head.appendChild(st);
+  var done = false;
+  function fallback() { if (done) return; done = true; H.classList.remove('mh-wait'); }
+  function mount() {
+    if (done) return;
+    var sc = document.querySelector('.shop-content');
+    if (!sc || !window.SLMockHub) return fallback();
+    var col = sc.closest('.col-dz') || sc;
+    var box = document.createElement('div'); box.id = 'mh-sub';
+    col.parentNode.insertBefore(box, col);
+    if (window.SLMockHub(box, {y: o[0], g: o[1]})) { done = true; col.style.display = 'none'; H.classList.remove('mh-wait'); }
+    else { box.parentNode.removeChild(box); fallback(); }
+  }
+  var s = document.createElement('script');
+  s.src = 'https://daechisecret.github.io/imweb-assets/mock-hub.js';
+  s.onload = function () {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  };
+  s.onerror = fallback;
+  setTimeout(fallback, 8000);
+  document.head.appendChild(s);
 })();
