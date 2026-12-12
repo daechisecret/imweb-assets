@@ -857,3 +857,39 @@ setTimeout(build, 3000);
   setTimeout(fallback, 8000);
   document.head.appendChild(s);
 })();
+
+/* 교과서 · 부교재 교재별 페이지 — 「전체 모아보기」(tb-hub.js · supp-hub.js)를 그 교재만 펼친 채로 그립니다.
+   아임웹 상품 진열은 지우지 않고 화면에서만 가립니다. 못 불러오면 예전 진열이 그대로 보입니다. 주소 끝에 ?old=1 이면 예전 진열.
+   주소 목록은 build-tbhub.py · build-supphub.py 결과의 교재 주소(자료 있는 교재만)입니다. */
+(function () {
+  var TB = ["/textbook1-no", "/textbook1-nm", "/textbook1-ybmb", "/textbook1-ybmk", "/textbook1-ck", "/textbook1-cj", "/textbook1-dl", "/textbook1-mk", "/textbook1-js", "/textbook2-no", "/texbook2-nm", "/textbook2-ybmb", "/textbook2-ybmk", "/textbook2-ck", "/textbook2-cj", "/textbook2-dl", "/textbook2-mk", "/textbook2-js", "/181", "/180", "/149", "/150", "/151", "/152", "/402", "/440", "/441", "/442", "/443", "/444", "/445", "/446", "/198", "/199", "/162", "/163", "/200", "/726", "/727", "/728", "/729", "/730", "/731", "/732", "/733", "/734", "/735", "/736", "/737", "/738", "/739", "/740", "/741", "/742", "/743", "/744", "/745", "/746", "/747", "/748", "/749", "/750", "/751", "/752", "/753", "/754"];
+  var SP = ["/ebs-reading-2027-pdf", "/ebsenglish2027pdf", "/ebs-reading-2026-pdf", "/suneong-reading-light-2026-pdf", "/suneong-light-2026-pdf", "/olympos-basic1", "/olympos-basic2", "/olympos-exam1", "/olympos-exam2", "/492"];
+  var path = location.pathname.replace(/\/$/, '');
+  var js = TB.indexOf(path) >= 0 ? 'tb-hub.js' : SP.indexOf(path) >= 0 ? 'supp-hub.js' : '';
+  if (!js || /[?&](old=1|idx=)/.test(location.search)) return;
+  var H = document.documentElement;
+  H.classList.add('mh-wait');
+  var st = document.createElement('style');
+  st.textContent = 'html.mh-wait .shop-content{visibility:hidden}';
+  document.head.appendChild(st);
+  var done = false;
+  function fallback() { if (done) return; done = true; H.classList.remove('mh-wait'); }
+  function mount() {
+    if (done) return;
+    var sc = document.querySelector('.shop-content');
+    if (!sc || !window.SLTbHub) return fallback();
+    var col = sc.closest('.col-dz') || sc;
+    var box = document.createElement('div'); box.id = 'mh-sub';
+    col.parentNode.insertBefore(box, col);
+    if (window.SLTbHub(box, {u: path})) { done = true; col.style.display = 'none'; H.classList.remove('mh-wait'); }
+    else { box.parentNode.removeChild(box); fallback(); }
+  }
+  var s = document.createElement('script');
+  s.src = 'https://daechisecret.github.io/imweb-assets/' + js;
+  s.onload = function () {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  };
+  s.onerror = fallback;
+  setTimeout(fallback, 8000);
+  document.head.appendChild(s);
+})();
