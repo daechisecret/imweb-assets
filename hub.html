@@ -441,6 +441,26 @@
       '<div><h4>' + esc(b.t) + '</h4><p>' + esc(sub) + '</p></div><div class="aw">→</div></a>';
   }
 
+  /* 모의고사 대문은 「전체 모아보기」(mock-hub.js)로 그립니다.
+     못 불러오면 예전 표를 그대로 그립니다. 주소 끝에 ?old=1 을 붙이면 예전 표를 봅니다. */
+  if (WHICH === 'mock' && !/[?&]old=1/.test(location.search)) {
+    var done = false, shell = document.getElementById('sl-hub');
+    var fallback = function () { if (done) return; done = true; box.innerHTML = html; };
+    var sc = document.createElement('script');
+    sc.src = window.SL_MOCKHUB_URL || 'https://daechisecret.github.io/imweb-assets/mock-hub.js';
+    sc.onload = function () {
+      if (done) return;
+      var wrap = document.createElement('div');
+      (shell || box).parentNode.insertBefore(wrap, (shell || box).nextSibling);
+      if (window.SLMockHub && window.SLMockHub(wrap)) { done = true; if (shell) shell.style.display = 'none'; }
+      else { wrap.parentNode.removeChild(wrap); fallback(); }
+    };
+    sc.onerror = fallback;
+    setTimeout(fallback, 8000);
+    document.head.appendChild(sc);
+    return;
+  }
+
   box.innerHTML = html;
 
   /* ═══════════ info 대문만 : 공지·후기를 사이트에서 읽어 채웁니다 ═══════════ */
