@@ -857,7 +857,6 @@ setTimeout(build, 3000);
   setTimeout(fallback, 8000);
   document.head.appendChild(s);
 })();
-
 /* 교과서 · 부교재 교재별 페이지 — 「전체 모아보기」(tb-hub.js · supp-hub.js)를 그 교재만 펼친 채로 그립니다.
    아임웹 상품 진열은 지우지 않고 화면에서만 가립니다. 못 불러오면 예전 진열이 그대로 보입니다. 주소 끝에 ?old=1 이면 예전 진열.
    주소 목록은 build-tbhub.py · build-supphub.py 결과의 교재 주소(자료 있는 교재만)입니다. */
@@ -874,6 +873,36 @@ setTimeout(build, 3000);
   document.head.appendChild(st);
   var done = false;
   function fallback() { if (done) return; done = true; H.classList.remove('mh-wait'); }
+
+  /* 부교재 페이지 위 안내 상자(.sla2): 새 화면과 겹치는 가격 카드 · 자료 종류 · 교재 소개 · 버튼은 가리고 제목 · 설명 글만 남깁니다. 아래 후기 사진 줄도 가립니다.
+     자주 묻는 질문은 새 화면 아래로 옮깁니다. 상자는 아임웹 페이지에 그대로 있습니다(화면에서만 정리). */
+  function slim(box, col) {
+    var s = document.querySelector('.sla2'); if (!s) return;
+    var css = document.createElement('style');
+    css.textContent = '.sla2.sla2-slim{border:0!important;box-shadow:none!important;background:none!important;margin-bottom:0!important}' +
+      '.sla2.sla2-slim .sla2-hd{border:0!important;padding-bottom:4px!important}.sla2.sla2-slim .sla2-links{display:none!important}' +
+      '.sla2.sla2-slim .sla2-row{border:0!important}.sla2.sla2-faqbox{margin-top:28px}';
+    document.head.appendChild(css);
+    s.classList.add('sla2-slim');
+    [].forEach.call(s.querySelectorAll('.sla2-x'), function (x) { x.style.display = 'none'; });
+    /* 상품 진열 아래 후기 사진 줄(사진만 있고 글이 거의 없는 줄) */
+    var row0 = col.closest('.doz_row');
+    [].forEach.call(document.querySelectorAll('.doz_row'), function (r) {
+      if (!row0 || r === row0 || !(row0.compareDocumentPosition(r) & 4) || r.contains(row0)) return;
+      if (r.querySelector('._img_box') && (r.innerText || '').replace(/\s/g, '').length < 30) r.style.setProperty('display', 'none', 'important');
+    });
+    var faq = null;
+    [].forEach.call(s.querySelectorAll('.sla2-row'), function (r) {
+      if (r.querySelector('details') || /자주\s*묻는/.test((r.querySelector('.sla2-lab') || {}).textContent || '')) { faq = r; return; }
+      r.style.display = 'none';
+    });
+    if (faq) {
+      var w = document.createElement('div'); w.className = 'sla2 sla2-faqbox';
+      w.appendChild(faq);
+      var mh = box.querySelector('#mh .wrap') || box;
+      mh.appendChild(w);
+    }
+  }
   function mount() {
     if (done) return;
     var sc = document.querySelector('.shop-content');
@@ -881,7 +910,7 @@ setTimeout(build, 3000);
     var col = sc.closest('.col-dz') || sc;
     var box = document.createElement('div'); box.id = 'mh-sub';
     col.parentNode.insertBefore(box, col);
-    if (window.SLTbHub(box, {u: path})) { done = true; col.style.display = 'none'; H.classList.remove('mh-wait'); }
+    if (window.SLTbHub(box, {u: path})) { done = true; col.style.setProperty('display', 'none', 'important'); H.classList.remove('mh-wait'); slim(box, col); }
     else { box.parentNode.removeChild(box); fallback(); }
   }
   var s = document.createElement('script');
