@@ -443,9 +443,9 @@
       '<div><h4>' + esc(b.t) + '</h4><p>' + esc(sub) + '</p></div><div class="aw">→</div></a>';
   }
 
-  /* 모의고사 · 교과서 대문은 「전체 모아보기」(mock-hub.js · tb-hub.js)로 그립니다.
+  /* 모의고사 · 교과서 · 부교재 대문은 「전체 모아보기」(mock-hub.js · tb-hub.js · supp-hub.js)로 그립니다.
      못 불러오면 예전 표를 그대로 그립니다. 주소 끝에 ?old=1 을 붙이면 예전 표를 봅니다. */
-  var NEWHUB = {mock: ['mock-hub.js', 'SLMockHub'], textbook: ['tb-hub.js', 'SLTbHub']}[WHICH];
+  var NEWHUB = {mock: ['mock-hub.js', 'SLMockHub'], textbook: ['tb-hub.js', 'SLTbHub'], supplement: ['supp-hub.js', 'SLTbHub']}[WHICH];
   if (NEWHUB && !/[?&]old=1/.test(location.search)) {
     var done = false, shell = document.getElementById('sl-hub');
     var fallback = function () { if (done) return; done = true; box.innerHTML = html; };
