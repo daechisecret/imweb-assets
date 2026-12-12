@@ -358,8 +358,10 @@
       '</div><div><div class="tx-bar"><input class="tx-q" type="search" placeholder="교재 · 문법 포인트로 찾기 (예: 현재완료, 공통영어 2)">' +
       KINDS.map(function (k) { return '<button type="button" class="tx-k' + (k === '전체' ? ' on' : '') + '" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') +
       '</div><div class="tx-cnt"></div><div class="tx-list"></div></div></div>';
-    setTimeout(function () {
+    setTimeout(function txInit() {
       var root = document.getElementById('sl-hub-body'); if (!root) return;
+      /* 새 대문(tb-hub.js)을 기다리는 동안에는 예전 표가 아직 없습니다 — 못 불러와 예전 표가 그려지면 그때 연결 */
+      if (!root.querySelector('.tx-q')) { txInit.n = (txInit.n || 0) + 1; if (txInit.n < 40) setTimeout(txInit, 300); return; }
       var list = root.querySelector('.tx-list'), cnt = root.querySelector('.tx-cnt');
       function rowHtml(r) {
         var cv = r.cover ? '<img class="tx-cv" loading="lazy" src="' + esc(r.cover) + '" alt="' + esc(r.title) + '">'
@@ -441,18 +443,19 @@
       '<div><h4>' + esc(b.t) + '</h4><p>' + esc(sub) + '</p></div><div class="aw">→</div></a>';
   }
 
-  /* 모의고사 대문은 「전체 모아보기」(mock-hub.js)로 그립니다.
+  /* 모의고사 · 교과서 대문은 「전체 모아보기」(mock-hub.js · tb-hub.js)로 그립니다.
      못 불러오면 예전 표를 그대로 그립니다. 주소 끝에 ?old=1 을 붙이면 예전 표를 봅니다. */
-  if (WHICH === 'mock' && !/[?&]old=1/.test(location.search)) {
+  var NEWHUB = {mock: ['mock-hub.js', 'SLMockHub'], textbook: ['tb-hub.js', 'SLTbHub']}[WHICH];
+  if (NEWHUB && !/[?&]old=1/.test(location.search)) {
     var done = false, shell = document.getElementById('sl-hub');
     var fallback = function () { if (done) return; done = true; box.innerHTML = html; };
     var sc = document.createElement('script');
-    sc.src = window.SL_MOCKHUB_URL || 'https://daechisecret.github.io/imweb-assets/mock-hub.js';
+    sc.src = (WHICH === 'mock' && window.SL_MOCKHUB_URL) || 'https://daechisecret.github.io/imweb-assets/' + NEWHUB[0];
     sc.onload = function () {
       if (done) return;
       var wrap = document.createElement('div');
       (shell || box).parentNode.insertBefore(wrap, (shell || box).nextSibling);
-      if (window.SLMockHub && window.SLMockHub(wrap)) { done = true; if (shell) shell.style.display = 'none'; }
+      if (window[NEWHUB[1]] && window[NEWHUB[1]](wrap)) { done = true; if (shell) shell.style.display = 'none'; }
       else { wrap.parentNode.removeChild(wrap); fallback(); }
     };
     sc.onerror = fallback;
