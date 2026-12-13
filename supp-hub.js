@@ -246,13 +246,15 @@
   window.SLTbHub = function (box, opt) {
     if (!box || !BK.length) return false;
     opt = opt || {};
+    /* opt.gs = ['고1 · 공통영어 1', …] — 학년 · 교재 묶음 페이지(/91 · /146 · /ebs-series-2027)에서 그 묶음만 */
+    if (opt.gs) { BK = BK.filter(function (b) { return opt.gs.indexOf(b.g) >= 0; }); if (!BK.length) return false; }
     var PB = -1;
     if (opt.u) { BK.forEach(function (b, i) { if (b.u === opt.u) PB = i; }); if (PB < 0) return false; }
     if (!document.getElementById('tb-css')) { var st = document.createElement('style'); st.id = 'tb-css'; st.textContent = CSS; document.head.appendChild(st); }
     var W = SUPP ? '부교재' : '교과서';
     var SUBT = PB >= 0 ? (SUPP ? BK[PB].t : BK[PB].g + ' ' + BK[PB].t) + ' 자료' : '';
     /* 교재 하위 페이지: 위에 표지 · 안내 상자가 이미 있어 큰 제목 칸 · 검색창은 빼고, 페이지에 h1 이 없을 때만 작은 제목 한 줄 */
-    var TOP = PB >= 0 ? (document.querySelector('h1') ? '' : '<h1 class="sub-h">' + esc(SUBT) + '</h1>') : '<div class="top"><div class="eye hand">' + W + ' 자료</div><h1 class="pp">' + W + ' 자료 전체 모아보기</h1>' +
+    var TOP = PB >= 0 ? (document.querySelector('h1') ? '' : '<h1 class="sub-h">' + esc(SUBT) + '</h1>') : '<div class="top"><div class="eye hand">' + esc(opt.eye || W + ' 자료') + '</div><h1 class="pp">' + esc(opt.t || W + ' 자료 전체 모아보기') + '</h1>' +
       '<div class="sch" role="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4587E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>' +
       '<input type="search" aria-label="' + W + ' 자료 안에서 찾기" placeholder="' + (SUPP ? '부교재 자료 안에서 찾기 (예: 올림포스 기본1 5강)' : '교과서 자료 안에서 찾기 (예: 공통영어1 YBM 박준언 3과)') + '"><button class="go" data-a="go">찾기</button></div>' +
       '<div class="sch-note">' + (SUPP ? '수능특강 · 수특라이트 · 올림포스 자료 · PDF는 바로 다운로드, 한글(HWP)은 편집용' : '고등 교과서 자료는 쏠북에서, 중학 교과서 속 문법은 여기서 바로 구매해요') + '</div></div>';
