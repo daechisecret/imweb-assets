@@ -997,11 +997,32 @@ document.addEventListener('DOMContentLoaded', function () {
   function pill(t, a) { var c = PC[a]; return '<span class="pill hand" style="background:' + c[0] + ';color:' + c[1] + '"><b></b>' + esc(t) + '</span>'; }
   function showF(f) { return none(S.fmt) || S.fmt[f]; }
 
+  /* 검색: 띄어쓰기로 나눈 낱말이 모두 맞아야 함. 「1강 · 1회 · 01」 = 강 번호, 문법 용어는 별칭, 띄어쓰기 · 가운뎃점 무시 */
+  var nz = function (s) { return String(s || '').toLowerCase().replace(/[\s·・,./\-~()①-⑳+]/g, ''); };
+  var ALIAS = {
+    '관계사': ['관계사', '관계대명사', '관계부사'], '관계절': ['관계사', '관계대명사', '관계부사'], '관계대명사': ['관계대명사', '관계사'], '시제': ['시제', '완료', '진행'], '준동사': ['준동사', '부정사', '동명사', '분사'],
+    '특수구문': ['특수구문', '도치', '강조', '생략'], '문법': ['어법'], '단어': ['어휘', '보카'], '보카': ['보카', '어휘'], '모의고사': ['모의고사', '실전'],
+    '부정사': ['부정사'], 'to부정사': ['부정사'], '가목적어': ['가목적어'], '가주어': ['가주어'], '조건문': ['가정법'], '수동': ['수동'], '사역': ['사역'], '지각': ['지각'],
+    '오답률': ['오답률'], '상위오답률': ['오답률'], '함축': ['함축'], '흐름': ['흐름', '무관'], '무관': ['무관']
+  };
+  function qToks() {
+    return S.q.split(/\s+/).map(function (w) {
+      var m = w.match(/^제?0*(\d{1,2})(강|회|과|번|차시)?$/);
+      if (m) return { n: +m[1] };
+      var z = nz(w); if (!z || /^(강|회|과|번)$/.test(z)) return null;
+      return { t: ALIAS[z] || [z] };
+    }).filter(Boolean);
+  }
+  var hit = function (k, s) { return k.t.some(function (x) { return s.indexOf(x) >= 0; }); };
   function lessonMatch(b) {
     if (!S.q) return b.lessons;
-    var q = S.q;
-    if ((b.name + ' ' + b.grade + ' ' + b.area + ' ' + (b.kind || '')).toLowerCase().indexOf(q) >= 0) return b.lessons;
-    return b.lessons.filter(function (l) { return l.t.toLowerCase().indexOf(q) >= 0; });
+    var meta = nz(b.name + b.grade + b.area + (b.kind || '') + (b.kind ? '독해' : '') + unitW(b));
+    var rest = qToks().filter(function (k) { return k.n != null || !hit(k, meta); });
+    if (!rest.length) return b.lessons;
+    return b.lessons.filter(function (l) {
+      var s = nz(l.t);
+      return rest.every(function (k) { return k.n != null ? +l.no === k.n : hit(k, s); });
+    });
   }
   function line(b) {
     var i = books.indexOf(b), u = unitOf(b), n = nOf(b), h = hwpOf(b), ls = lessonMatch(b);
