@@ -453,7 +453,10 @@
     '/147': ['tb-hub.js', 'SLTbHub', {gs: ['고2 · 고등영어 1'], eye: '고등학교 2학년 교과서', t: '고등영어 1 교과서 자료 모아보기'}],
     '/148': ['tb-hub.js', 'SLTbHub', {gs: ['고2 · 고등영어 2'], eye: '고등학교 2학년 교과서', t: '고등영어 2 교과서 자료 모아보기'}],
     '/161': ['tb-hub.js', 'SLTbHub', {gs: ['고2 · 영어독해와작문'], eye: '고등학교 2학년 교과서', t: '영어독해와작문 교과서 자료 모아보기'}],
-    '/ebs-series-2027': ['supp-hub.js', 'SLTbHub', {gs: ['EBS 수능특강'], eye: 'EBS 수능특강', t: 'EBS 수능특강 자료 모아보기'}]}[WHICH];
+    '/ebs-series-2027': ['supp-hub.js', 'SLTbHub', {us: ['/ebs-reading-2027-pdf', '/ebsenglish2027pdf'], eye: 'EBS 수능특강', t: '2027 수능특강 자료 모아보기'}],
+    '/ebs-series-2026': ['supp-hub.js', 'SLTbHub', {us: ['/ebs-reading-2026-pdf'], eye: 'EBS 수능특강', t: '2026 수능특강 자료 모아보기'}],
+    '/mockexam-2026': ['mock-hub.js', 'SLMockHub', {y: '2026'}],
+    '/mockexam-2025': ['mock-hub.js', 'SLMockHub', {y: '2025'}]}[WHICH];
   if (NEWHUB && !/[?&]old=1/.test(location.search)) {
     var done = false, shell = document.getElementById('sl-hub');
     var fallback = function () { if (done) return; done = true; box.innerHTML = html; };

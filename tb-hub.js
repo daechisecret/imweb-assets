@@ -248,6 +248,8 @@
     opt = opt || {};
     /* opt.gs = ['고1 · 공통영어 1', …] — 학년 · 교재 묶음 페이지(/91 · /146 · /ebs-series-2027)에서 그 묶음만 */
     if (opt.gs) { BK = BK.filter(function (b) { return opt.gs.indexOf(b.g) >= 0; }); if (!BK.length) return false; }
+    /* opt.us = ['/ebs-reading-2027-pdf', …] — 교재 페이지 주소로 고르기(연도별 시리즈 페이지) */
+    if (opt.us) { BK = BK.filter(function (b) { return opt.us.indexOf(b.u) >= 0; }); if (!BK.length) return false; }
     var PB = -1;
     if (opt.u) { BK.forEach(function (b, i) { if (b.u === opt.u) PB = i; }); if (PB < 0) return false; }
     if (!document.getElementById('tb-css')) { var st = document.createElement('style'); st.id = 'tb-css'; st.textContent = CSS; document.head.appendChild(st); }
