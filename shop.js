@@ -922,3 +922,24 @@ setTimeout(build, 3000);
   setTimeout(fallback, 8000);
   document.head.appendChild(s);
 })();
+/* 수능대비/방학특강 학년 페이지 — 같은 코드 위젯(방학특강 iframe)을 쓰므로 주소에 맞는 학년(?g=)을 붙여 엽니다.
+   「리뉴얼 전 예전자료」(/579)는 iframe 을 빼고 아임웹 예전 상품 진열을 그대로 보입니다. */
+(function () {
+  var G = {'/580': '예비고1', '/573': '고1', '/574': '고2', '/575': '고3', '/576': '중1', '/577': '중2', '/578': '중3'};
+  var p = location.pathname.replace(/\/$/, '');
+  if (!G[p] && p !== '/579') return;
+  function run() {
+    var f = document.getElementById('sl-special-frame');
+    if (!f) return false;
+    if (p === '/579') {
+      var box = document.getElementById('sl-special'); if (box) box.style.display = 'none';
+      if (!document.getElementById('sl-old579')) { var s = document.createElement('style'); s.id = 'sl-old579'; s.textContent = 'html body .shop-content.widget{display:block!important}'; document.head.appendChild(s); }
+      return true;
+    }
+    var u = 'https://daechisecret.github.io/imweb-assets/special/?g=' + encodeURIComponent(G[p]);
+    if (f.getAttribute('src') !== u) f.setAttribute('src', u);
+    return true;
+  }
+  if (!run()) document.addEventListener('DOMContentLoaded', function () { run(); setTimeout(run, 300); });
+  else if (p === '/579') setTimeout(run, 300);
+})();
