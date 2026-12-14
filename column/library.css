@@ -1,4 +1,4 @@
-/* ═══ 회원용 시크릿자료(/secret-library) 게시판 — 시안 A 깔끔형 (2026-10-30 사장님 선택)
+/* ═══ 회원용 시크릿자료(/secret-library) 게시판 — 시안 A 깔끔형 (2026-10-30)
    흰 바탕 · 가는 선 · 핑크 포인트 · 제목 Paperlogy. board.js(칼럼 게시판) 가 이 파일을 불러오고 화면을 그립니다.
    목록: 소개 → 회원 무료자료 카드 → 대상별 안내 → 최신 칼럼(글이 4편 넘으면) → 회원가입 띠
    글 보기: 큰 제목 + 오른쪽 따라오는 상자(차례 · 무료로 받기 · 이 강 보기) + 아래 함께 보면 좋은 자료 */
@@ -118,5 +118,5 @@ body.slc-view .board_summary { border-bottom: 1px solid #e9e6ec !important; padd
   .slc-top input { display: none; }
 }
 
-/* 무료 정리표 위젯(#dcs-notes) 좌우를 칼럼 글·게시판 소개 폭(1120px)에 맞춤 — PC만 (2026-11-01 사장님) */
+/* 무료 정리표 위젯(#dcs-notes) 좌우를 칼럼 글·게시판 소개 폭(1120px)에 맞춤 — PC만 (2026-11-01) */
 @media (min-width:761px){#dcs-notes{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}}

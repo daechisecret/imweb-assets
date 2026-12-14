@@ -234,7 +234,7 @@
   /* ── 자주 묻는 질문 — 게시판형 (2026-09-04) ──
      공지사항 같은 줄 목록에 갈래 단추·갈래 딱지를 얹습니다.
      줄은 아임웹 글 보기 주소(/faq/?bmode=view&idx=…)로 가는 보통 링크라 질문 하나를 링크로 줄 수 있습니다. */
-  /* 맨 위 고정 (2026-10-01 사장님) — 가장 많이 받는 질문 세 편을 이 차례로 갈래와 상관없이 맨 위에 둡니다.
+  /* 맨 위 고정 (2026-10-01) — 가장 많이 받는 질문 세 편을 이 차례로 갈래와 상관없이 맨 위에 둡니다.
      아임웹에서도 공지로 걸어 두었지만, 공지는 글 번호 차례로만 서고 이 목록은 갈래 차례로 다시 세우므로 여기서 정합니다.
      갈래 단추를 누르면 제 갈래에서만 보입니다. 결제 완료 화면 안내 상자(order-guide.js)와 같은 세 편입니다. */
   var FAQ_TOP = ['167269006', '168670957', '173457255'];   /* 다운로드 방법 · HWP 글꼴 · 구매 후기 적립금 */
@@ -640,7 +640,7 @@
     }
   }
 
-  /* ── 글쓰기 화면의 사진 서랍 ── (2026-09-06, 사장님이 고르신 ① 옆 판)
+  /* ── 글쓰기 화면의 사진 서랍 ── (2026-09-06, 고른 ① 옆 판)
      아임웹 편집기(Froala)에서는 사진을 원하는 자리에 넣기도, 여러 장을 한꺼번에 옮기기도 어렵습니다.
      편집기 오른쪽에 떠 있는 판을 붙입니다.
        · 사진을 판에 끌어다 놓으면 **커서가 있는 문단 뒤**에 들어갑니다 (분홍 점선이 그 자리를 보여 줍니다)
@@ -890,12 +890,12 @@
   }
 
   /* ── 공지 글의 사진 격자 ──
-     사장님이 사진을 30~40장(때로는 100장 넘게) 올리시면 세로로 죽 이어져 글이 끝없이 길어지고,
+     사진을 30~40장(때로는 100장 넘게) 올리면 세로로 죽 이어져 글이 끝없이 길어지고,
      아래 구매 안내까지 한참 내려가야 했습니다.
      **이어진 사진 3장 이상**을 격자(PC 4칸·휴대폰 3칸) 하나로 모으고, 8장까지만 보이고
      나머지는 마지막 칸의 「+N」 과 아래 「사진 N장 더 보기」 단추 뒤에 접어 둡니다.
      사진을 누르면 크게 보기 창(openLb)이 열려 ‹ › 와 아래 썸네일 띠로 넘깁니다.
-     글 쓰시는 방식은 그대로입니다 — 아임웹 편집기에 사진을 그냥 올리시면 됩니다.
+     글 쓰시는 방식은 그대로입니다 — 아임웹 편집기에 사진을 그냥 올리면 됩니다.
      (사진 사이에 글이 끼면 거기서 격자가 나뉩니다. 빈 줄(<p><br></p>)은 사이에 있어도 이어진 것으로 봅니다.) */
   var PG_SHOW = 8;
   function isImgP(el) {
@@ -991,7 +991,7 @@
     setTimeout(go, 400); setTimeout(go, 1500); setTimeout(go, 3000);
   }
 
-  /* ── 글 안의 상품 링크 옆에 「장바구니 담기 · 구매하기」 ── (2026-09-09 사장님)
+  /* ── 글 안의 상품 링크 옆에 「장바구니 담기 · 구매하기」 ── (2026-09-09)
      공지 글에 자료 주소를 붙여 넣으시면, 그 자리에서 바로 담고 살 수 있게 단추를 붙입니다.
      글 쓰시는 방식은 그대로입니다 — 주소만 붙여 넣으시면 됩니다.
 
@@ -1033,7 +1033,7 @@
     var q = /[?&]idx=(\d+)/.exec(u.search);
     var m = /\/shop_view\/(\d+)/.exec(u.pathname);
     if (m) return { no: m[1], sure: true };
-    /* /shop_view?idx=1533 — 사장님이 공지에 붙여 넣으시는 모양입니다 */
+    /* /shop_view?idx=1533 — 공지에 붙여 넣는 모양입니다 */
     if (/\/shop_view\/?$/.test(u.pathname)) return q ? { no: q[1], sure: true } : null;
     if (/[?&]bmode=/.test(u.search)) return null;          /* 게시글 주소입니다 */
     if (BOARD_PATHS.test(u.pathname)) return null;
@@ -1118,7 +1118,7 @@
     }
   }
 
-  /* ── 적어 두신 이름과 링크가 다를 때 바로잡기 ── (2026-09-09 사장님)
+  /* ── 적어 두신 이름과 링크가 다를 때 바로잡기 ── (2026-09-09)
      「🩷…올림포스 영어독해 기본 1🩷 :」 이라 적어 두시고 링크는 「…기본 2」로 거신 경우입니다.
      **적으신 글자가 어느 자료의 온전한 이름과 똑같을 때에만** 그 자료로 링크를 옮깁니다.
      「고1 :」 처럼 줄여 적으신 것은 어느 이름과도 안 맞으니 손대지 않습니다 —
@@ -1222,7 +1222,7 @@
       var box = body.querySelector('[class*="_comment_body"]') || body;
       if (!box.children.length) return;
       done = true;
-      /* 주소 뒤에 &sl=check 를 붙이시면 「링크 바로잡음」 딱지가 보입니다 (사장님 확인용) */
+      /* 주소 뒤에 &sl=check 를 붙이시면 「링크 바로잡음」 딱지가 보입니다 */
       if (/[?&]sl=check/.test(location.search)) document.body.classList.add('sl-check');
       shopLinks(box);
     }
@@ -1286,7 +1286,7 @@
       [].forEach.call(document.querySelectorAll('img.avatar-image:not([alt]), img.avatar-image[alt=""]'), function (im) { im.alt = '대치동시크릿 프로필'; });
     }
     fillAlt(); window.addEventListener('load', fillAlt); setTimeout(fillAlt, 3000);
-    /* 교사용 HWP 칸 — 한 강 상품 하나 대신 학년별 전범위 패키지 버튼(2026-11-18 사장님).
+    /* 교사용 HWP 칸 — 한 강 상품 하나 대신 학년별 전범위 패키지 버튼 (2026-11-18).
        글 안 링크의 상품 번호로 과목을 찾고(column/hwp_map.json), 그 과목의 학년별 패키지를 모두 보여 줍니다. */
     [].forEach.call(col.querySelectorAll('.teacher'), function (t) {
       var a = t.querySelector('a[href*="idx="]'); if (!a) return;
@@ -1300,12 +1300,12 @@
         box.innerHTML = '<span class="hg-t">학년별 교사용 한글(HWP) · ' + s + ' 전범위 패키지</span><div class="hg-b">' +
           list.map(function (x) { return '<a class="btn o" href="' + SITE + '/shop_view/?idx=' + x[1] + '&' + utm + '">' + x[0] + ' →</a>'; }).join('') + '</div>';
         a.parentNode.replaceChild(box, a);
-        /* 옆 그림도 한 강 표지 대신 학년 표시 없는 과목 공통 패키지 표지로(column/hwp_pkg/, 2026-11-18 사장님) */
+        /* 옆 그림도 한 강 표지 대신 학년 표시 없는 과목 공통 패키지 표지로(column/hwp_pkg/, 2026-11-18) */
         var im = t.querySelector('img'), cu = d.common && d.common[s];
         if (im && cu) { im.src = cu; im.alt = '교사용 한글(HWP) ' + s + ' 학년별 전범위 패키지 표지'; }
       });
     });
-    /* 겨울방학 시리즈 01 어법 · 02 어휘 칼럼 — 부록 문구를 「패키지 구매 시 증정」으로 (2026-11-18 사장님, 글 재발행 없이) */
+    /* 겨울방학 시리즈 01 어법 · 02 어휘 칼럼 — 부록 문구를 「패키지 구매 시 증정」으로 (2026-11-18) */
     (function () {
       var pid = (/[?&]idx=(\d+)/.exec(location.search) || [])[1] || '';
       if (pid !== '175715971' && pid !== '175716665') return;
@@ -1315,8 +1315,8 @@
         t.nodeValue = t.nodeValue.replace('패키지에는 Appendix', 'Appendix').replace('진도표가 함께 들어 있어요', '진도표는 패키지 구매 시 증정해요');
       });
     })();
-    /* 방학특강 샘플북 칼럼 — 「쏠북에서도 구매 가능」 안내 + 쏠북 방학특강 공지 링크 (2026-11-18 사장님).
-       칼럼은 다시 발행하면 새 글이 되므로 여기서 붙입니다. 교과서 속 문법도 쏠북 판매(사장님 11-18). */
+    /* 방학특강 샘플북 칼럼 — 「쏠북에서도 구매 가능」 안내 + 쏠북 방학특강 공지 링크 (2026-11-18).
+       칼럼은 다시 발행하면 새 글이 되므로 여기서 붙입니다. 교과서 속 문법도 쏠북 판매(11-18). */
     (function () {
       /* 아임웹이 data-col 을 지우므로 글 번호로 알아봅니다 */
       var SV = { '175715971': 'grammar_sample', '175716665': 'voca_sample', '175719772': 'syntax_sample', '175719778': 'type_sample', '175719786': 'theme_sample', '175719796': 'rank_sample', '175719806': 'mock_sample', '175719872': 'textbook_m1', '175719887': 'textbook_m2', '175719898': 'textbook_m3' };
@@ -1401,9 +1401,9 @@
   setTimeout(run, 1500);
 })();
 
-/* ── 시크릿 자료실(/secret-library, 옛 이름 회원용 시크릿자료) 게시판 모양 — 시안 A 깔끔형 (2026-10-30 사장님) ──
+/* ── 시크릿 자료실(/secret-library, 옛 이름 회원용 시크릿자료) 게시판 모양 — 시안 A 깔끔형 (2026-10-30) ──
    목록 화면: 아임웹 줄 목록은 감추고(링크는 그대로 둠) 칼럼 목록 표(column/index.json)로 소개 · 카드 · 대상별 안내 · 회원가입 띠를 그립니다.
-   글 보기: 제목 위에 갈래 딱지, 본문 오른쪽에 따라 내려오는 상자(이 글의 차례 · 무료로 받기 — 「이 강 보기」는 본문 무료 PDF 상자 바로 아래로 옮김, 사장님 10-30), 아래 함께 보면 좋은 자료.
+   글 보기: 제목 위에 갈래 딱지, 본문 오른쪽에 따라 내려오는 상자(이 글의 차례 · 무료로 받기 — 「이 강 보기」는 본문 무료 PDF 상자 바로 아래로 옮김, 10-30), 아래 함께 보면 좋은 자료.
    표에 없는 글(번호가 없는 글)은 모양만 다듬고 오른쪽 상자는 그리지 않습니다. 글쓰기 · 댓글 · 좋아요는 아임웹 것 그대로입니다. */
 (function () {
   var path = (document.documentElement.getAttribute('data-sl-path') || location.pathname).replace(/\/$/, '');
@@ -1469,9 +1469,9 @@
     });
     box.querySelector('.slc-top input').addEventListener('input', filt);
   }
-  /* 「정리표 PDF, 회원은 무료」 띠 — SECRET NOTE 무료 정리표 위젯(.dcs-notes) 바로 아래에 둡니다(사장님 11-01).
+  /* 「정리표 PDF, 회원은 무료」 띠 — SECRET NOTE 무료 정리표 위젯(.dcs-notes) 바로 아래에 둡니다(11-01).
      위젯 섹션 안에 넣으므로 글 보기에서 free-notes.js 가 위젯을 글 아래로 옮길 때 띠도 같이 따라갑니다.
-     위젯이 없으면 목록 화면에서만 칼럼 목록 맨 아래에 둡니다. (대상별 안내 카드 세 개는 11-01 사장님 지시로 뺌) */
+     위젯이 없으면 목록 화면에서만 칼럼 목록 맨 아래에 둡니다. (대상별 안내 카드 세 개는 11-01 뺌) */
   function joinBand(fallback) {
     var html = '<div class="slc slc-joinwrap"><div class="slc-join"><div><b>정리표 PDF, 회원은 무료</b><p>회원가입 한 번이면 모든 정리표 PDF를 받을 수 있어요.</p></div><a class="slc-btn p" href="' + esc(JOIN) + '">회원가입하고 받기</a></div></div>';
     var notes = document.querySelectorAll('.dcs-notes');

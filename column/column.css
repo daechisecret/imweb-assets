@@ -127,7 +127,7 @@
 @media (max-width:900px){.dcs-col .book{grid-template-columns:1fr !important}
 .dcs-col .teacher{grid-template-columns:1fr !important}}
 @media (max-width:900px){.dcs-col .cta{grid-template-columns:1fr !important}}
-/* ── 칼럼 휴대폰 화면 다듬기 (2026-11-07 사장님 「모바일에서 표가 잘리고 안 보여」) ──
+/* ── 칼럼 휴대폰 화면 다듬기 (2026-11-07) ──
    make_post.py 가 column.css 맨 끝에 그대로 붙인다(MOBILE_ON). 글마다 손대지 않고 모든 칼럼에 걸린다.
    아임웹은 표 칸에 word-break:break-all 을 걸어 「th/at」「그/러/나」처럼 단어 가운데를 자른다 → PC·휴대폰 모두 단어 단위로 */
 .dcs-col table,.dcs-col table :is(th,td){word-break:keep-all !important;overflow-wrap:break-word !important}

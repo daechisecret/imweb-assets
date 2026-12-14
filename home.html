@@ -391,7 +391,7 @@ window.SL_NOTICE_BOARD = '/notice';
 
   /* 진짜 공지사항 게시판(/notice)에서 그대로 읽어 옵니다.
      같은 사이트 안이라 그냥 페이지를 받아 와 목록만 골라내면 됩니다 —
-     아임웹 게시판에 글을 올리시면 첫 화면도 저절로 바뀝니다.
+     아임웹 게시판에 글을 올리면 첫 화면도 저절로 바뀝니다.
 
      못 받아 오면(미리보기처럼 다른 주소에서 열었을 때) 위에 적어 둔
      SL_NOTICES 가 그대로 남으므로 화면이 비지는 않습니다. */
@@ -1857,7 +1857,7 @@ window.SL_BOOKS = [{"id":"모의고사1학년2026년10월모의고사","title":"
            : '<em>' + esc(label) + '</em>') +
         '</div>';
     }
-    // 사장님이 올리신 상품 썸네일이 있으면 그것이 표지입니다
+    // 올린 상품 썸네일이 있으면 그것이 표지입니다
     if (thumb) {
       return '<div class="sh-cov shot"><img src="' + esc(url(thumb)) + '" alt="" loading="lazy">' +
         '<span class="c">' + esc(label) + '</span></div>';
@@ -2460,7 +2460,7 @@ window.SL_BOOKS = [{"id":"모의고사1학년2026년10월모의고사","title":"
             ins.push(t);
           }
         });
-        /* 별도 구매는 직전보강 → 심화편 차례 (사장님 지시) */
+        /* 별도 구매는 직전보강 → 심화편 차례  */
         var SEP_ORDER = ['boost', 'advanced'];
         seps.sort(function (x, y) { return SEP_ORDER.indexOf(x.id) - SEP_ORDER.indexOf(y.id); });
         tabs = ins.concat(seps);

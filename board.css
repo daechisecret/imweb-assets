@@ -308,7 +308,7 @@ body.sl-bv .board_view .board_txt_area img { max-width: 100%; height: auto; bord
 /* ── 사진 격자 ── 이어진 사진 3장 이상은 격자로 모으고 8장까지만 보입니다 (board.js viewGallery)
    글 사이의 빈 줄(<p><br></p>)이 격자 위아래에 남아도 어색하지 않게 여백은 작게 둡니다. */
 body.sl-bv .board_view .sl-pg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 4px; }
-/* 사진은 네모 칸에 **잘리지 않고 통째로** 들어갑니다 (2026-09-09 사장님).
+/* 사진은 네모 칸에 **잘리지 않고 통째로** 들어갑니다 (2026-09-09).
    길쭉하거나 넓적한 사진은 크기가 줄어 위아래(또는 좌우)에 흰 자리가 남지만,
    글을 읽는 분이 사진 전체를 한눈에 보실 수 있습니다 — 잘라서 크게 보이는 것보다 이 편이 낫습니다.
    (예전에는 object-fit:cover 로 칸을 꽉 채워 사진 가장자리가 잘렸습니다.) */

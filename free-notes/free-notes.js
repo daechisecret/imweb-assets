@@ -15,7 +15,7 @@
    * shop  : 0원 상품 주소(아직 없으면 '')
    * col   : 칼럼 글 주소(아직 없으면 '')
    */
-  /* 폴더 번호 순서(2026-11-02 사장님). 공개하는 날: 그 편 open:true · shop(0원 상품) · col(칼럼) */
+  /* 폴더 번호 순서 (2026-11-02). 공개하는 날: 그 편 open:true · shop(0원 상품) · col(칼럼) */
   var NOTES = [
     { open: true, lv: '공통', area: '공부·정보', title: '겨울방학 시리즈 08 · 중1 교과서별 영문법 진도표', sub: '중1 교과서 10종 한장정리 · 1강 무료', img: 'https://daechisecret.github.io/imweb-assets/free-notes/dm/textbook_sample_m1.png', shop: 'https://www.daechisecret.com/secret-library/?bmode=view&idx=175719872#sample-list', col: 'https://www.daechisecret.com/secret-library/?bmode=view&idx=175719872' },
     { open: true, lv: '공통', area: '공부·정보', title: '겨울방학 시리즈 08 · 중2 교과서별 영문법 진도표', sub: '중2 교과서 10종 한장정리 · 1강 무료', img: 'https://daechisecret.github.io/imweb-assets/free-notes/dm/textbook_sample_m2.png', shop: 'https://www.daechisecret.com/secret-library/?bmode=view&idx=175719887#sample-list', col: 'https://www.daechisecret.com/secret-library/?bmode=view&idx=175719887' },
@@ -122,7 +122,7 @@
 
   var LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>';
 
-  /* ── 시크릿 자료실(2026-11-07 사장님 승인 시안): 무료 정리표 카드 + 칼럼 목록을 한 목록으로, 고등/중등 토글 + 영역 칩 + 검색 ──
+  /* ── 시크릿 자료실 (2026-11-07): 무료 정리표 카드 + 칼럼 목록을 한 목록으로, 고등/중등 토글 + 영역 칩 + 검색 ──
    * - lv 가 없으면 고등. sub 는 카드 한 줄 설명. img 가 있으면 thumbs 대신 그 주소(칼럼 그림).
    * - 목록 화면(?bmode=view 아님)에서는 아래 「회원가입하고 받기」 띠 · 「헷갈리는 영어」 머리 · 게시판 목록을 숨긴다(글 주소는 그대로 → 검색 수집·기존 링크 유지).
    */
@@ -254,7 +254,7 @@
     band(); setTimeout(band, 600); setTimeout(band, 2000);
   }
 
-  /* 글 보기 화면(?bmode=view)에서는 칼럼 글이 바로 보이게, 위젯 섹션을 게시글 섹션 뒤로 옮긴다(사장님 2026-11-01). */
+  /* 글 보기 화면(?bmode=view)에서는 칼럼 글이 바로 보이게, 위젯 섹션을 게시글 섹션 뒤로 옮긴다(2026-11-01). */
   function moveBelowPost(root) {
     if (!/[?&]bmode=view(&|$)/.test(location.search)) return;
     var sec = root.closest ? root.closest('.section_wrap') : null;

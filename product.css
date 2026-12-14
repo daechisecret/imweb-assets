@@ -346,7 +346,7 @@ body.shop_view .goods_summary .fr-view p { margin: 0 0 2px !important; }
 /* ── ⑦ 글 칸 자리잡기 (「최근 본 상품」 띠와 겹치지 않게) ──
    아임웹은 오른쪽에 「최근 본 상품」 세로 띠를 붙박이로 띄웁니다. 그런데 상품 글 칸이
    화면 오른쪽 끝까지 차 있어 **찜하기 단추와 상품명 끝이 그 띠에 덮였습니다.**
-   한때 띠를 접어 봤지만 사장님이 쓰시는 기능이라 **띠는 그대로 두고 글 칸을 옮깁니다.**
+   한때 띠를 접어 봤지만 쓰는 기능이라 **띠는 그대로 두고 글 칸을 옮깁니다.**
      · 왼쪽에 붙어 있던 101px 짜리 빈 여백을 없애 글이 왼쪽으로 오고,
      · 오른쪽에 96px 를 비워 띠가 설 자리를 만듭니다.
    결과적으로 제목·값·단추가 칸 가운데로 모입니다. */
@@ -800,7 +800,7 @@ html.dcs-gate-lock, html.dcs-gate-lock body { overflow: hidden !important; }
 }
 @keyframes dcsGtUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* ── 무료 정리표: 구매 단추 위 「이어서 공부할 자료」 줄 (2026-11-06 사장님) — themes/product.js freeTop() ── */
+/* ── 무료 정리표: 구매 단추 위 「이어서 공부할 자료」 줄 (2026-11-06) — themes/product.js freeTop() ── */
 body.sl-free-page #prod_goods_form .pay_detail::after,
 body.sl-free-page #prod_goods_form .buy_btns::before { display: none !important; content: none !important; }
 #sl-free-top { margin: 14px 0 12px; padding: 12px 12px 10px; border: 1px solid #f3c6d6; border-radius: 12px; background: #fff7fa; }

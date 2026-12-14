@@ -40,7 +40,7 @@ if(location.hash.startsWith('#tb-')&&DATA.tb) showTb(decodeURIComponent(location
 (function(){var t=document.querySelector("#dcs-land .tabs");if(!t)return;var fx=[];function scan(){fx=[].filter.call(document.querySelectorAll("body *"),function(e){if(e.closest("#dcs-land"))return false;var p=getComputedStyle(e).position;return(p==="fixed"||p==="sticky")&&e.offsetWidth>innerWidth*0.6})}function f(){var b=0;fx.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=1&&r.bottom>b&&r.bottom<320)b=r.bottom});t.style.top=b+"px"}scan();f();addEventListener("scroll",function(){requestAnimationFrame(f)},{passive:true});addEventListener("resize",function(){scan();f()})})();
 })();
 
-/* 2026-11-01 사장님: 「패키지 보기」「올인원 보기」「한글 파일 보기」와 예전 /secret-special 링크는 모두 방학특강 자료 페이지로.
+/* 2026-11-01: 「패키지 보기」「올인원 보기」「한글 파일 보기」와 예전 /secret-special 링크는 모두 방학특강 자료 페이지로.
    위젯 HTML 은 아임웹 안에 붙어 있어 여기서 주소만 바꿔 줍니다(강 목록처럼 나중에 그려지는 링크도). */
 (function(){var GO='/special-lecture';
 function fix(){document.querySelectorAll('a.buy,a[href="/secret-special"],#lessons a[href="#"],#pubs a[href="#"],.al a[href="#"]').forEach(function(a){if(a.getAttribute('href')!==GO)a.setAttribute('href',GO)})}
