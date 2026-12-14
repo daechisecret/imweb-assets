@@ -865,7 +865,9 @@ setTimeout(build, 3000);
   var SP = ["/ebs-reading-2027-pdf", "/ebsenglish2027pdf", "/ebs-reading-2026-pdf", "/suneong-reading-light-2026-pdf", "/suneong-light-2026-pdf", "/olympos-basic1", "/olympos-basic2", "/olympos-exam1", "/olympos-exam2", "/492"];
   var path = location.pathname.replace(/\/$/, '');
   /* 학년 교과서 페이지(상품 진열) — 그 학년 묶음을 펼칩니다. */
-  var GR = {'/539': {gs: ['중2'], eye: '중학교 2학년 교과서', t: '중2 교과서 자료 모아보기'}};
+  var GR = {'/538': {gs: ['중1'], eye: '중학교 1학년 교과서', t: '중1 교과서 자료 모아보기'},
+    '/539': {gs: ['중2'], eye: '중학교 2학년 교과서', t: '중2 교과서 자료 모아보기'},
+    '/540': {gs: ['중3'], eye: '중학교 3학년 교과서', t: '중3 교과서 자료 모아보기'}};
   var js = (TB.indexOf(path) >= 0 || GR[path]) ? 'tb-hub.js' : SP.indexOf(path) >= 0 ? 'supp-hub.js' : '';
   if (!js || /[?&](old=1|idx=)/.test(location.search)) return;
   var H = document.documentElement;
