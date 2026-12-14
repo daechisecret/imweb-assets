@@ -868,7 +868,9 @@ setTimeout(build, 3000);
   var GR = {'/538': {gs: ['중1'], eye: '중학교 1학년 교과서', t: '중1 교과서 자료 모아보기'},
     '/539': {gs: ['중2'], eye: '중학교 2학년 교과서', t: '중2 교과서 자료 모아보기'},
     '/540': {gs: ['중3'], eye: '중학교 3학년 교과서', t: '중3 교과서 자료 모아보기'}};
-  var js = (TB.indexOf(path) >= 0 || GR[path]) ? 'tb-hub.js' : SP.indexOf(path) >= 0 ? 'supp-hub.js' : '';
+  /* 패키지 기획전(/263) — 「패키지 모아보기」(pkg-hub.js, build-pkghub.py) */
+  var PK = {'/263': {eye: '(할인가) 패키지 상품 기획전', t: '패키지 모아보기'}};
+  var js = PK[path] ? 'pkg-hub.js' : (TB.indexOf(path) >= 0 || GR[path]) ? 'tb-hub.js' : SP.indexOf(path) >= 0 ? 'supp-hub.js' : '';
   if (!js || /[?&](old=1|idx=)/.test(location.search)) return;
   var H = document.documentElement;
   H.classList.add('mh-wait');
@@ -910,11 +912,12 @@ setTimeout(build, 3000);
   function mount() {
     if (done) return;
     var sc = document.querySelector('.shop-content');
-    if (!sc || !window.SLTbHub) return fallback();
+    var FN = PK[path] ? window.SLPkgHub : window.SLTbHub;
+    if (!sc || !FN) return fallback();
     var col = sc.closest('.col-dz') || sc;
     var box = document.createElement('div'); box.id = 'mh-sub';
     col.parentNode.insertBefore(box, col);
-    if (window.SLTbHub(box, GR[path] || {u: path})) { done = true; col.style.setProperty('display', 'none', 'important'); H.classList.remove('mh-wait'); slim(box, col); }
+    if (FN(box, PK[path] || GR[path] || {u: path})) { done = true; col.style.setProperty('display', 'none', 'important'); H.classList.remove('mh-wait'); slim(box, col); }
     else { box.parentNode.removeChild(box); fallback(); }
   }
   var s = document.createElement('script');
