@@ -16,7 +16,7 @@
   ① 시크릿 자료실 칼럼 전부   column/index.json · imwebcss/parts/column/index.json · --post 번호
   ② 판매 중 상품 전부         지난번 목록 + 아임웹 sitemap.xml(새 상품) + imwebcss/parts/catalog.json
   ③ 주요 페이지               지난번 목록 + 아임웹 sitemap.xml 의 페이지
-  상품 주소는 상품 화면의 정식 주소(canonical)와 같은 /shop_view/?idx=번호 로 씁니다.
+  상품 주소는 /shop_view/?idx=번호 로 씁니다(정식 주소 canonical 은 /분류주소/?idx=번호 — 구글이 알아서 묶음).
 
 아임웹은 짧은 시간에 요청이 많으면 「요청 과다」 화면을 주므로 sitemap.xml 한 번만 받습니다.
 칼럼을 올리는 흐름(make_post.py --post · pubcol.mjs --go)이 끝에 이 파일을 --push 로 부릅니다.
@@ -144,7 +144,7 @@ PUB = os.path.join(ROOT, 'column', 'published.json')
 pub = json.load(io.open(PUB, encoding='utf-8')) if os.path.exists(PUB) else {}
 pub_old = dict(pub)
 try:
-    time.sleep(2)
+    time.sleep(10)   # 아임웹 요청은 8초 이상 간격
     req = urllib.request.Request(SITE + '/rss', headers={'User-Agent': UA})
     rss = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
     from email.utils import parsedate_to_datetime
