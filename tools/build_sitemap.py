@@ -174,7 +174,9 @@ REMOVED = {'step1landing', 'step2landing', 'step3landing', 'step4landing', 'step
            'ebsenglish2027', 'ebs-reading-2027', 'ebs-reading-2026', 'ebs-2026-pdf',
            'suneong-reading-light-2026', 'suneong-hwp', 'textbook2-vh', 'textbook1-vh',
            'ebsenglish2027hwp', 'ebs-reading-2027-hwp', 'ebs-light-english-hwp',
-           'ebs-light-reading-2026-hwp', 'ebs-olympos-2026-2-hwp', '39', '46', '49', '50', '51', '52'}
+           'ebs-light-reading-2026-hwp', 'ebs-olympos-2026-2-hwp', '39', '46', '49', '50', '51', '52',
+           # 2026-12-16 올림포스 기출 2026 빈 분류 6곳 → 2027 최신개정 페이지(olympos-exam-g1 · g2)로 301
+           '246', '247', '381', '248', '250', '251'}
 for u in list(pages):
     if u.split('daechisecret.com/', 1)[-1].split('?')[0].strip('/') in REMOVED:
         del pages[u]
