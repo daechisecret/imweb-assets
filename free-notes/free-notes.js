@@ -197,7 +197,9 @@
     if (!document.getElementById('lb-css')) { var st = document.createElement('style'); st.id = 'lb-css'; st.textContent = CSS; document.head.appendChild(st); }
     var S = { lv: '전체', ar: '전체', q: '', all: false };
     var box = document.createElement('div'); box.className = 'lb'; root.appendChild(box);
-    box.innerHTML = '<div class="lb-top"><div><div class="lb-eng">Secret Library</div><h2 class="lb-h">시크릿 자료실</h2>' +
+    /* 시크릿 자료실 목록에서는 이 큰 제목이 페이지 제목(H1)입니다. 다른 화면에 붙을 때는 H2 그대로(2026-12-16) */
+    var HT = /^\/secret-library\/?$/.test(location.pathname) && !/[?&]bmode=view/.test(location.search) ? 'h1' : 'h2';
+    box.innerHTML = '<div class="lb-top"><div><div class="lb-eng">Secret Library</div><' + HT + ' class="lb-h">시크릿 자료실</' + HT + '>' +
       '<p class="lb-desc">대치동 영어쌤이 직접 만든 정리표 · 칼럼을 모았어요. 회원은 PDF를 무료로 받아요.</p></div>' +
       '<div class="lb-tools"><input class="lb-q" type="search" placeholder="자료 · 칼럼 검색" aria-label="자료 검색"><a class="lb-join" href="' + JOIN + '">회원가입하고 무료로 받기</a></div></div>' +
       '<div class="lb-lv" role="tablist"></div><div class="lb-chips"></div><div class="lb-bar"><div class="lb-cnt"></div><span>공개된 자료 먼저</span></div>' +
