@@ -148,3 +148,5 @@
 .sl-pill.sl-dead { opacity: .38; cursor: default; }
 .sl-pill.sl-dead:hover { border-color: #e6ecf4; background: #fff; color: inherit; }
 .sl-lessonrow .sl-pill { min-width: 46px; justify-content: center; }
+/* 채널톡 앱 단추 · 대화창 숨김 (2026-12-16) — 문의는 문의 게시판과 카카오톡 채널로 받습니다. 앱과 대화 내역은 그대로. 다시 보이게 하려면 이 줄만 지우기 */
+#ch-plugin, [id^="ch-plugin"] { display: none !important; visibility: hidden !important; pointer-events: none !important; }
