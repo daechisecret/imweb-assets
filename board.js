@@ -1412,7 +1412,7 @@
   var BASE = 'https://daechisecret.github.io/imweb-assets/';
   var VIEW = /[?&]bmode=view/.test(location.search);
   var JOIN = '/site_join_pattern_choice?back_url=' + btoa('/secret-library');
-  ['column/column.css?v=6', 'column/library.css?v=4'].forEach(function (f) {
+  ['column/column.css?v=6', 'column/library.css?v=5'].forEach(function (f) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + f; document.head.appendChild(l);
   });
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1443,7 +1443,7 @@
       '<div class="slc-top"><span>대치동시크릿 › <b>시크릿 자료실</b></span><input type="search" placeholder="문법 개념 검색 (예: 관계대명사)" aria-label="칼럼 검색"></div>' +
       '<div class="slc-tabs" role="tablist">' + areas.map(function (a, i) { return '<button type="button"' + (i ? '' : ' class="on"') + ' data-a="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' +
       '<section class="slc-hero"><div><div class="slc-eye">SECRET NOTE</div>' +
-        '<h2>헷갈리는 영어,<br><em>한 장으로</em> 정리해 드려요</h2>' +
+        '<h1>헷갈리는 영어,<br><em>한 장으로</em> 정리해 드려요</h1>' +
         '<p>중1부터 고3까지, 실제 기출 문장으로 정리한 개념 칼럼이에요.<br>정리표 PDF는 회원가입하면 무료로 받을 수 있어요.</p>' +
         '<div class="slc-btns"><a class="slc-btn k" href="#slc-free">무료 정리표 받기</a><a class="slc-btn" href="#slc-free">칼럼 둘러보기</a></div></div>' +
         (top ? '<div class="slc-hero-vis"><img src="' + esc(BASE + top.thumb) + '" alt="' + esc(top.title + ' 정리표 1쪽') + '"><img src="' + esc(BASE + 'column/' + top.id + '/fig1.png') + '" alt="' + esc(top.title + ' 지도') + '"><span>실제 정리표 지면 그대로</span></div>' : '') +

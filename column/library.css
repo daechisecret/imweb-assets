@@ -27,8 +27,8 @@ body.slc-list .li_board, body.slc-list .li_footer, body.slc-list .board_list_tit
 .slc-hero { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; align-items: center; margin: 24px 0 56px;
   padding: 58px 48px; background: var(--soft); border-radius: 4px; overflow: hidden; }
 .slc-eye { font-size: 13px; font-weight: 700; letter-spacing: .22em; color: var(--pink); }
-:is(.slc,#slc-z) .slc-hero h2 { font-family: var(--h) !important; font-weight: 800; font-size: 40px; line-height: 1.28; letter-spacing: -.03em; margin: 12px 0 18px; color: var(--ink); }
-.slc-hero h2 em { font-style: normal; color: var(--pink); }
+:is(.slc,#slc-z) .slc-hero :is(h1,h2) { font-family: var(--h) !important; font-weight: 800; font-size: 40px; line-height: 1.28; letter-spacing: -.03em; margin: 12px 0 18px; color: var(--ink); }
+.slc-hero :is(h1,h2) em { font-style: normal; color: var(--pink); }
 .slc-hero p { font-size: 15.5px; color: var(--sub); margin: 0 0 26px; line-height: 1.75; }
 .slc-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .slc-btn { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border: 1.5px solid var(--ink); font-weight: 700; font-size: 14.5px; cursor: pointer; background: #fff; }
@@ -110,7 +110,7 @@ body.slc-view .board_summary { border-bottom: 1px solid #e9e6ec !important; padd
 }
 @media (max-width: 640px) {
   .slc-lib { padding: 0 2px 40px; }
-  .slc-hero h2 { font-size: 29px; }
+  .slc-hero :is(h1,h2) { font-size: 29px; }
   .slc-grid, .slc-grid.feat, .slc-who { grid-template-columns: 1fr; }
   .slc-grid.feat .slc-card:first-child { grid-column: auto; }
   .slc-join { flex-direction: column; align-items: flex-start; padding: 24px 22px; }
