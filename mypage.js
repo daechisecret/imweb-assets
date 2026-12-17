@@ -377,6 +377,14 @@
       var cell = row.querySelector('td') || row;
       if (nameEl && nameEl.parentNode) nameEl.parentNode.insertBefore(lab, nameEl);
       else cell.insertBefore(lab, cell.firstChild);
+      /* 아임웹은 휴대폰 주문 목록에서 다운로드 단추를 감춥니다(hidden-xs) → 같은 일을 하는 단추를 이름 칸에 답니다 */
+      var mob = document.createElement('button');
+      mob.type = 'button'; mob.className = 'sl-mob-dl'; mob.textContent = '다운로드';
+      mob.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        btn.click();                              /* 위 확인 창 → 받기 순서를 그대로 탑니다 */
+      });
+      cell.appendChild(mob);
     });
 
     /* 구매평 말풍선 */

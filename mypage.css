@@ -175,6 +175,13 @@ body.sl-my.sl-multi .sl-pick { display: inline-flex; }
 body.sl-my .sl-pick input { width: 16px; height: 16px; margin: 0; accent-color: #e85a8a; cursor: pointer; }
 body.sl-my .sl-pick:has(input:checked) { background: #e85a8a; border-color: #e85a8a; color: #fff; }
 
+/* ── 휴대폰 주문 목록의 다운로드 단추 (PC 는 아임웹 단추가 보입니다) ── */
+body.sl-my .sl-mob-dl { display: none; }
+@media (max-width: 767px) {
+  body.sl-my .sl-mob-dl { display: block; width: 100%; height: 44px; margin: 12px 0 0; border: 0; border-radius: 10px; background: #e85a8a;
+    color: #fff; font-family: 'Noto Sans KR', sans-serif; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+}
+
 /* ── 다운로드 확인 창 ── */
 body.sl-dl-open { overflow: hidden; }
 #sl-dl { position: fixed; inset: 0; z-index: 30000; display: flex; align-items: center; justify-content: center; padding: 20px;
@@ -208,6 +215,7 @@ body.sl-dl-open { overflow: hidden; }
   #sl-dl .sl-dl-box { padding: 22px 18px 16px; border-radius: 16px; }
   #sl-dl .sl-dl-t { font-size: 17px; }
   #sl-dl .sl-dl-btns { flex-direction: column-reverse; }
+  #sl-dl .sl-dl-btns button { flex: none; width: 100%; }
 }
 
 /* ── ④ 최근 본 상품 · 위시 리스트 ──
@@ -348,7 +356,9 @@ body.sl-my #cocoaModal .check .form-label:has(input:checked) {
   background: #fdeef4; border-color: #f2b8cd; color: #c33e6d !important; font-weight: 800 !important; }
 
 @media (max-width: 900px) {
-  body.sl-my .shop-content.mypage .row.show-grid { grid-template-columns: 1fr !important; }
+  /* 1fr 만 쓰면 안쪽 내용 폭만큼 칸이 벌어져 오른쪽 단추가 화면 밖으로 나갑니다 */
+  body.sl-my .shop-content.mypage .row.show-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  body.sl-my .shop-content.mypage .row.show-grid > * { min-width: 0; }
   body.sl-my .shop-content.mypage .row.show-grid > .col-md-2 { grid-column: 1 !important; }
   body.sl-my .shop-content.mypage .row.show-grid > .col-md-10 { grid-column: 1 !important; grid-row: 3 !important; }
   body.sl-my .col-md-2 ul { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
