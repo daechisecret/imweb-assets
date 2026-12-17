@@ -24,7 +24,7 @@
 :is(.dcs-col,#dcs-z) h2 small{display:block !important;font-family:'Noto Sans KR' !important;font-size:12.5px !important;font-weight:700 !important;color:var(--pink) !important;letter-spacing:.14em !important;margin-bottom:4px !important}
 :is(.dcs-col,#dcs-z) h3{font-family:var(--h) !important;font-weight:700 !important;font-size:18px !important;margin:28px 0 8px !important}
 .dcs-col p{margin:12px 0 !important}
-.dcs-col mark{background:linear-gradient(transparent 60%,#ffef8a 60%) !important;color:inherit !important}
+.dcs-col mark{background:#fff1a6 !important;color:inherit !important}
 .dcs-col table{width:100% !important;border-collapse:collapse !important;font-size:15px !important;margin:18px 0 6px !important}
 .dcs-col th{background:var(--soft) !important;text-align:left !important;padding:10px 14px !important;border-top:1.5px solid var(--ink) !important;font-weight:700 !important}
 .dcs-col td{padding:10px 14px !important;border-bottom:1px solid var(--line) !important}
