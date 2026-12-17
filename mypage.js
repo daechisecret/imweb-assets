@@ -147,9 +147,113 @@
   }
 
   /* ── 실제 받기 ──
-     하나: 아임웹 함수 그대로 (같은 주소로 location.href — 예전과 똑같습니다)
-     여럿: 숨은 iframe 으로 차례로 (한 페이지에서 location.href 를 잇달아 바꾸면 앞 것이 취소됩니다) */
-  function downloadOne(href) {
+     아임웹은 같은 인터넷에서 5분 동안 다운로드를 10번 안팎 넘기면 「접근 제한」 화면(403)으로 막고,
+     5분쯤 지나야 풀립니다(2026-12-17 측정). 그래서
+       · 5분에 8개까지만 받고, 남은 것은 시간이 되면 저절로 이어 받습니다
+       · 그래도 막히면 멈췄다가 못 받은 것부터 다시 받습니다
+       · 다운로드 주소는 몇 분 뒤 만료되므로 이어 받기 전에 주문 목록에서 새로 읽어 옵니다
+     하나만 받을 때는 아임웹 함수 그대로(location.href), 8개를 넘긴 뒤에는 같은 줄에 세웁니다. */
+  var DL_MAX = 8, DL_WIN = 310000, DL_GAP = 1500, DL_KEY = 'sl_dl_times';
+  var Q = [], Q_TOTAL = 0, Q_RUN = false, Q_UNTIL = 0, Q_READ = 0;
+
+  function dlTimes() {
+    var now = Date.now(), v = [];
+    try { v = JSON.parse(localStorage.getItem(DL_KEY) || '[]'); } catch (e) { /* 빈 목록 */ }
+    return (Array.isArray(v) ? v : []).filter(function (t) { return t > now - DL_WIN && t <= now; });
+  }
+  function dlMark() {
+    var v = dlTimes(); v.push(Date.now());
+    try { localStorage.setItem(DL_KEY, JSON.stringify(v)); } catch (e) { /* 저장 못 하면 이 화면에서만 */ }
+  }
+  /* 지금 받아도 되면 0, 아니면 기다릴 시간(ms) */
+  function dlWait() {
+    var v = dlTimes(), now = Date.now();
+    var w = v.length >= DL_MAX ? v[v.length - DL_MAX] + DL_WIN - now : 0;
+    return Math.max(w, Q_UNTIL - now, 0);
+  }
+  function keyOf(href) { return href.replace(/([?&])t=[^&]*/, '$1'); }
+  function freshLinks(done) {
+    if (Date.now() - Q_READ < 60000 || !window.fetch) { done(); return; }
+    /* 주문 목록은 화면이 열린 뒤 이 요청으로 따로 불려 옵니다 (「더보기」= 다음 page) */
+    var old = /order-type=migration/.test(location.search) ? 'Y' : 'N', map = {};
+    function page(n) {
+      return fetch('/shop/oms/OMS_mypage_order_list.cm', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' },
+        body: 'page=' + n + '&type=order&isMigration=' + old + '&summary_status=&summary_months=3'
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        [].forEach.call(new DOMParser().parseFromString(j.html || '', 'text/html').querySelectorAll('.btn-digital-download'), function (b) {
+          var u = hrefOf(b); if (u) map[keyOf(u)] = u;
+        });
+        var left = Q.some(function (it) { return !map[keyOf(it.href)]; });
+        return left && n < Math.min(+j.pageCount || 1, 10) ? page(n + 1) : null;
+      });
+    }
+    page(1).catch(function () { /* 못 읽으면 가지고 있던 주소로 */ }).then(function () {
+      Q.forEach(function (it) { it.href = map[keyOf(it.href)] || it.href; });
+      Q_READ = Date.now();
+      done();
+    });
+  }
+  function panel(msg) {
+    var p = document.getElementById('sl-dl-go');
+    if (!msg) { if (p) p.parentNode.removeChild(p); return; }
+    if (!p) {
+      p = document.createElement('div'); p.id = 'sl-dl-go'; p.setAttribute('role', 'status');
+      p.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:16px 18px;background:#fff;border:1px solid #f3c6d5;box-shadow:0 8px 28px rgba(60,20,40,.18);font-size:14px;line-height:1.6;color:#333;text-align:center;word-break:keep-all';
+      document.body.appendChild(p);
+    }
+    if (p.innerHTML !== msg) p.innerHTML = msg;
+  }
+  function frameGet(it) {
+    var f = document.createElement('iframe');
+    f.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    /* 파일이 내려오면 화면이 안 바뀌고, 막히면 안내 화면이 열립니다 → 그때만 다시 줄 세우기 */
+    f.onload = function () {
+      var t = '';
+      try { t = f.contentDocument.title || ''; } catch (e) { return; }
+      if (t.indexOf('접근 제한') < 0 || it.again) return;
+      it.again = true;
+      if ((it.n || 0) >= 3) { panel('<b>지금은 자료를 받을 수 없어요.</b><br>잠시 뒤 다시 시도하시거나 카카오톡 채널 @대치동시크릿 으로 알려 주세요.'); return; }
+      Q.push({ name: it.name, href: it.href, n: (it.n || 0) + 1 });
+      Q_TOTAL = Math.max(Q_TOTAL, Q.length);
+      Q_UNTIL = Date.now() + DL_WIN; Q_READ = 0;
+      if (!Q_RUN) { Q_RUN = true; step(); }
+    };
+    f.src = it.href;
+    document.body.appendChild(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 90000);
+  }
+  function step() {
+    if (!Q.length) {
+      Q_RUN = false;
+      panel('<b>' + Q_TOTAL + '개 자료를 모두 요청했어요.</b><br>브라우저의 다운로드 목록에서 확인해 주세요.');
+      setTimeout(function () { if (!Q_RUN) { panel(''); Q_TOTAL = 0; } }, 8000);
+      return;
+    }
+    var w = dlWait();
+    if (w > 0) {
+      var s = Math.ceil(w / 1000);
+      panel('<b>' + Q_TOTAL + '개 중 ' + (Q_TOTAL - Q.length) + '개를 받았어요.</b><br>한 번에 많이 받으면 잠시 제한될 수 있어, 남은 ' + Q.length + '개는 <b>' +
+        (s >= 60 ? Math.floor(s / 60) + '분 ' : '') + (s % 60) + '초 뒤</b> 저절로 이어서 받아요.<br>이 창을 닫지 말고 기다려 주세요.');
+      setTimeout(step, 1000);
+      return;
+    }
+    freshLinks(function () {
+      var it = Q.shift();
+      dlMark(); frameGet(it);
+      panel('<b>' + Q_TOTAL + '개 중 ' + (Q_TOTAL - Q.length) + '개째 받는 중이에요.</b><br>이 창을 닫지 말고 기다려 주세요.');
+      setTimeout(step, DL_GAP);
+    });
+  }
+  function downloadMany(items) {
+    items.forEach(function (it) { Q.push({ name: it.name, href: it.href }); });
+    Q_TOTAL += items.length;
+    if (!Q_RUN) { Q_RUN = true; step(); }
+  }
+  function downloadOne(href, name) {
+    if (Q_RUN || dlWait() > 0) { downloadMany([{ name: name, href: href }]); return; }
+    dlMark();
     try {
       if (window.SITE_SHOP_DETAIL && typeof SITE_SHOP_DETAIL.handleOmsDigitalDownload === 'function') {
         SITE_SHOP_DETAIL.handleOmsDigitalDownload(null, href);
@@ -158,25 +262,9 @@
     } catch (e) { /* 아래로 */ }
     location.href = href;
   }
-  function downloadMany(items) {
-    items.forEach(function (it, i) {
-      setTimeout(function () {
-        var f = document.createElement('iframe');
-        f.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
-        f.src = it.href;
-        document.body.appendChild(f);
-        setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 90000);
-      }, i * 900);
-    });
-    toast(items.length + '개 자료를 차례로 받는 중입니다');
-  }
-
-  function toast(msg) {
-    var t = document.getElementById('sl-my-toast');
-    if (!t) { t = document.createElement('div'); t.id = 'sl-my-toast'; document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add('on');
-    clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 3200);
-  }
+  window.addEventListener('beforeunload', function (e) {
+    if (Q_RUN && Q.length) { e.preventDefault(); e.returnValue = ''; }
+  });
 
   /* ── 다운로드 단추 가로채기 (한 번만 답니다) ──
      문서 맨 바깥에서 capture 로 먼저 받아, 아임웹 onclick 이 돌기 전에 멈추고 창을 띄웁니다.
@@ -192,7 +280,8 @@
       if (!href) return;                        /* 주소를 못 읽으면 아임웹 것에 맡깁니다 */
       e.preventDefault();
       e.stopImmediatePropagation();
-      openConfirm([{ name: nameOf(rowOf(btn)), href: href }], function () { downloadOne(href); });
+      var nm = nameOf(rowOf(btn));
+      openConfirm([{ name: nm, href: href }], function () { downloadOne(href, nm); });
     }, true);
   }
 
@@ -238,7 +327,7 @@
       bar.innerHTML =
         '<button type="button" class="sl-mb sl-mb-open" data-act="open">📥 여러 자료 한번에 받기</button>' +
         '<div class="sl-mb-tools">' +
-          '<span class="sl-mb-hint">받을 자료에 체크하세요</span>' +
+          '<span class="sl-mb-hint">받을 자료에 체크하세요 (8개가 넘으면 5분 간격으로 나눠 받아요)</span>' +
           '<button type="button" class="sl-mb" data-act="all">모두 선택</button>' +
           '<button type="button" class="sl-mb" data-act="none">모두 해제</button>' +
           '<button type="button" class="sl-mb sl-mb-go" data-act="go" disabled>받을 자료를 골라 주세요</button>' +
