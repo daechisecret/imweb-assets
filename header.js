@@ -159,7 +159,7 @@
 
 (function () {
   var BASE = 'https://daechisecret.github.io/imweb-assets/';
-  var V = 'b4c02de2';
+  var V = 'ae04683b';
   var done = false;
   function go() {
     if (done || !document.querySelector('.shop-content.mypage')) return;

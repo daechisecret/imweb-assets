@@ -149,12 +149,12 @@
   /* ── 실제 받기 ──
      아임웹은 같은 인터넷에서 5분 동안 다운로드를 10번 안팎 넘기면 「접근 제한」 화면(403)으로 막고,
      5분쯤 지나야 풀립니다(2026-12-17 측정). 그래서
-       · 5분에 8개까지만 받고, 남은 것은 시간이 되면 저절로 이어 받습니다
-       · 그래도 막히면 멈췄다가 못 받은 것부터 다시 받습니다
+       · 막힘은 조금 늦게 걸려서 14개쯤은 이어서 바로 받아집니다 → 미리 기다리지 않고 차례로 받습니다
+       · 막히면 1분마다 다시 두드려, 풀리는 대로 못 받은 것부터 이어 받습니다 (진행 막대는 그대로)
        · 다운로드 주소는 몇 분 뒤 만료되므로 이어 받기 전에 주문 목록에서 새로 읽어 옵니다
-     하나만 받을 때는 아임웹 함수 그대로(location.href), 8개를 넘긴 뒤에는 같은 줄에 세웁니다. */
-  var DL_MAX = 8, DL_WIN = 310000, DL_GAP = 1500, DL_KEY = 'sl_dl_times';
-  var Q = [], Q_TOTAL = 0, Q_RUN = false, Q_UNTIL = 0, Q_READ = 0;
+     하나만 받을 때는 아임웹 함수 그대로(location.href), 5분에 8개를 넘긴 뒤에는 막혀도 이어지게 같은 줄에 세웁니다. */
+  var DL_MANY = 8, DL_WIN = 310000, DL_GAP = 900, DL_RETRY = 60000, DL_KEY = 'sl_dl_times';
+  var Q = [], Q_TOTAL = 0, Q_RUN = false, Q_UNTIL = 0, Q_READ = 0, Q_FAIL = [];
 
   function dlTimes() {
     var now = Date.now(), v = [];
@@ -164,12 +164,6 @@
   function dlMark() {
     var v = dlTimes(); v.push(Date.now());
     try { localStorage.setItem(DL_KEY, JSON.stringify(v)); } catch (e) { /* 저장 못 하면 이 화면에서만 */ }
-  }
-  /* 지금 받아도 되면 0, 아니면 기다릴 시간(ms) */
-  function dlWait() {
-    var v = dlTimes(), now = Date.now();
-    var w = v.length >= DL_MAX ? v[v.length - DL_MAX] + DL_WIN - now : 0;
-    return Math.max(w, Q_UNTIL - now, 0);
   }
   function keyOf(href) { return href.replace(/([?&])t=[^&]*/, '$1'); }
   function freshLinks(done) {
@@ -195,29 +189,41 @@
       done();
     });
   }
-  function panel(msg) {
+  /* 진행 막대 — got: 받은 개수, rest: 잠깐 막혀 쉬는 중 */
+  function panel(title, sub, got, rest) {
     var p = document.getElementById('sl-dl-go');
-    if (!msg) { if (p) p.parentNode.removeChild(p); return; }
+    if (!title) { if (p) p.parentNode.removeChild(p); return; }
     if (!p) {
       p = document.createElement('div'); p.id = 'sl-dl-go'; p.setAttribute('role', 'status');
-      p.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:16px 18px;background:#fff;border:1px solid #f3c6d5;box-shadow:0 8px 28px rgba(60,20,40,.18);font-size:14px;line-height:1.6;color:#333;text-align:center;word-break:keep-all';
+      p.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px 20px;background:#fff;border:1px solid #f3c6d5;box-shadow:0 8px 28px rgba(60,20,40,.18);font-size:13px;line-height:1.6;color:#555;word-break:keep-all';
+      p.innerHTML = '<div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:700;color:#222"><span data-t></span><span data-n style="color:#e4587e;white-space:nowrap"></span></div>' +
+        '<div style="height:10px;margin:10px 0 8px;background:#fbe6ed;border-radius:5px;overflow:hidden"><div data-b style="height:100%;width:0;background:#e4587e;border-radius:5px;transition:width .5s"></div></div><div data-s></div>';
       document.body.appendChild(p);
     }
-    if (p.innerHTML !== msg) p.innerHTML = msg;
+    var all = Math.max(Q_TOTAL, 1), set = function (k, v) { var e = p.querySelector(k); if (e.textContent !== v) e.textContent = v; };
+    set('[data-t]', title); set('[data-s]', sub); set('[data-n]', got + ' / ' + all);
+    var bar = p.querySelector('[data-b]');
+    bar.style.width = Math.round(got / all * 100) + '%';
+    if (rest && !bar._a && bar.animate) bar._a = bar.animate([{ opacity: 1 }, { opacity: .45 }, { opacity: 1 }], { duration: 1600, iterations: Infinity });
+    if (!rest && bar._a) { bar._a.cancel(); bar._a = null; }
   }
   function frameGet(it) {
     var f = document.createElement('iframe');
     f.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    /* 오류 화면의 alert · history.back 이 이 창까지 뒤로 넘겨 나머지가 끊기므로 스크립트는 막습니다 */
+    f.setAttribute('sandbox', 'allow-downloads allow-same-origin');
     /* 파일이 내려오면 화면이 안 바뀌고, 막히면 안내 화면이 열립니다 → 그때만 다시 줄 세우기 */
     f.onload = function () {
       var t = '';
-      try { t = f.contentDocument.title || ''; } catch (e) { return; }
-      if (t.indexOf('접근 제한') < 0 || it.again) return;
+      try { t = f.contentDocument.documentElement.textContent || ''; } catch (e) { return; }
+      if (it.again) return;
+      if (/횟수가 초과/.test(t)) { it.again = true; Q_FAIL.push(it.name); return; }
+      var old = /링크가 만료/.test(t);
+      if (!old && t.indexOf('접근 제한') < 0) return;
       it.again = true;
-      if ((it.n || 0) >= 3) { panel('<b>지금은 자료를 받을 수 없어요.</b><br>잠시 뒤 다시 시도하시거나 카카오톡 채널 @대치동시크릿 으로 알려 주세요.'); return; }
-      Q.push({ name: it.name, href: it.href, n: (it.n || 0) + 1 });
+      Q.unshift({ name: it.name, href: it.href, n: (it.n || 0) + 1 });
       Q_TOTAL = Math.max(Q_TOTAL, Q.length);
-      Q_UNTIL = Date.now() + DL_WIN; Q_READ = 0;
+      Q_UNTIL = Date.now() + (old ? 0 : DL_RETRY); Q_READ = 0;
       if (!Q_RUN) { Q_RUN = true; step(); }
     };
     f.src = it.href;
@@ -225,24 +231,32 @@
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 90000);
   }
   function step() {
+    var got = Q_TOTAL - Q.length;
     if (!Q.length) {
       Q_RUN = false;
-      panel('<b>' + Q_TOTAL + '개 자료를 모두 요청했어요.</b><br>브라우저의 다운로드 목록에서 확인해 주세요.');
-      setTimeout(function () { if (!Q_RUN) { panel(''); Q_TOTAL = 0; } }, 8000);
+      panel('다운로드를 모두 시작했어요', '브라우저의 다운로드 목록에서 확인해 주세요.', got);
+      /* 마지막 것의 결과가 늦게 올 수 있어 조금 뒤에 못 받은 자료를 알립니다 */
+      setTimeout(function () {
+        if (Q_RUN || !Q_FAIL.length) return;
+        panel(Q_FAIL.length + '개는 받지 못했어요', Q_FAIL.join(', ') + ' — 카카오톡 채널 @대치동시크릿 으로 알려 주세요.', Math.max(got - Q_FAIL.length, 0));
+      }, 2500);
+      setTimeout(function () { if (!Q_RUN) { panel(''); Q_TOTAL = 0; Q_FAIL = []; } }, Q_FAIL.length ? 20000 : 8000);
       return;
     }
-    var w = dlWait();
-    if (w > 0) {
-      var s = Math.ceil(w / 1000);
-      panel('<b>' + Q_TOTAL + '개 중 ' + (Q_TOTAL - Q.length) + '개를 받았어요.</b><br>한 번에 많이 받으면 잠시 제한될 수 있어, 남은 ' + Q.length + '개는 <b>' +
-        (s >= 60 ? Math.floor(s / 60) + '분 ' : '') + (s % 60) + '초 뒤</b> 저절로 이어서 받아요.<br>이 창을 닫지 말고 기다려 주세요.');
+    if (Q[0].n > 10) {
+      Q = []; Q_FAIL = []; Q_TOTAL = 0; Q_RUN = false; panel('');
+      alert('지금은 나머지 자료를 받을 수 없어요. 잠시 뒤 다시 시도하시거나 카카오톡 채널 @대치동시크릿 으로 알려 주세요.');
+      return;
+    }
+    if (Q_UNTIL > Date.now()) {
+      panel('자료를 이어서 받고 있어요', '자료가 많아 조금 천천히 받고 있어요. 이 창을 닫지 말아 주세요.', got, true);
       setTimeout(step, 1000);
       return;
     }
     freshLinks(function () {
       var it = Q.shift();
       dlMark(); frameGet(it);
-      panel('<b>' + Q_TOTAL + '개 중 ' + (Q_TOTAL - Q.length) + '개째 받는 중이에요.</b><br>이 창을 닫지 말고 기다려 주세요.');
+      panel('자료를 받고 있어요', '이 창을 닫지 말아 주세요.', Q_TOTAL - Q.length);
       setTimeout(step, DL_GAP);
     });
   }
@@ -252,7 +266,7 @@
     if (!Q_RUN) { Q_RUN = true; step(); }
   }
   function downloadOne(href, name) {
-    if (Q_RUN || dlWait() > 0) { downloadMany([{ name: name, href: href }]); return; }
+    if (Q_RUN || dlTimes().length >= DL_MANY) { downloadMany([{ name: name, href: href }]); return; }
     dlMark();
     try {
       if (window.SITE_SHOP_DETAIL && typeof SITE_SHOP_DETAIL.handleOmsDigitalDownload === 'function') {
@@ -327,7 +341,7 @@
       bar.innerHTML =
         '<button type="button" class="sl-mb sl-mb-open" data-act="open">📥 여러 자료 한번에 받기</button>' +
         '<div class="sl-mb-tools">' +
-          '<span class="sl-mb-hint">받을 자료에 체크하세요 (8개가 넘으면 5분 간격으로 나눠 받아요)</span>' +
+          '<span class="sl-mb-hint">받을 자료에 체크하세요</span>' +
           '<button type="button" class="sl-mb" data-act="all">모두 선택</button>' +
           '<button type="button" class="sl-mb" data-act="none">모두 해제</button>' +
           '<button type="button" class="sl-mb sl-mb-go" data-act="go" disabled>받을 자료를 골라 주세요</button>' +
