@@ -1322,7 +1322,7 @@
       var SV = { '175715971': 'grammar_sample', '175716665': 'voca_sample', '175719772': 'syntax_sample', '175719778': 'type_sample', '175719786': 'theme_sample', '175719796': 'rank_sample', '175719806': 'mock_sample', '175719872': 'textbook_m1', '175719887': 'textbook_m2', '175719898': 'textbook_m3' };
       var pid = (/[?&]idx=(\d+)/.exec(location.search) || [])[1] || '';
       var id = SV[pid] || col.getAttribute('data-col') || '';
-      if (!id || col.querySelector('.solvook')) return;
+      if (!id || /^textbook_m/.test(id) || col.querySelector('.solvook')) return;   /* 교과서 칼럼은 글 안에 강별 쏠북 링크가 있음 */
       var url = 'https://solvook.com/@daechisecret/notices/62aa3a55-0708-42d7-9817-f0a870128192?referral=3553&utm_source=daechisecret&utm_medium=column&utm_campaign=solvook_' + id;
       var box = document.createElement('div'); box.className = 'solvook';
       box.innerHTML = '<div><span class="k">SOLVOOK</span><b>쏠북에서도 구매할 수 있어요</b>' +
